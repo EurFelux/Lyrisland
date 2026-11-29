@@ -5,6 +5,11 @@ extension KeyboardShortcuts.Name {
 
     /// Has no default: a global hotkey takes its combination away from every
     /// other app, so the user picks one that nothing else on their system uses.
+    ///
+    /// Existing installs still have one: 0.4.0 through 0.7.3 shipped ⌘L as the
+    /// default, KeyboardShortcuts stored it in user defaults when the name was
+    /// first created, and only the stored value is read. So those installs keep
+    /// ⌘L, or whatever they changed it to, until Reset All to Defaults clears it.
     static let toggleLyrics = Self("toggleLyrics")
 
     // MARK: In-app — only while Lyrisland is the active app

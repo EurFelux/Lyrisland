@@ -21,7 +21,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Log.shared.cleanupOldLogs()
         logInfo("Lyrisland launched")
 
-        LegacyShortcutMigration.run()
         setupMenuBar()
 
         if appState.hasCompletedOnboarding {
