@@ -78,6 +78,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var chooseLyricsMenuItem: NSMenuItem?
 
     private var toggleMenuItem: NSMenuItem?
+    private var settingsMenuItem: NSMenuItem?
+    private var helpMenuItem: NSMenuItem?
+    private var quitMenuItem: NSMenuItem?
+    private var shortcuts: ShortcutRegistrar?
 
     private func setupMenuBar() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -115,21 +119,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         toggleMenuItem = NSMenuItem(title: String(localized: "menu.show_hide"), action: #selector(toggleIsland), keyEquivalent: "")
         menu.addItem(toggleMenuItem!)
 
-        // Plain key equivalents: they only fire while this menu is open. The same
-        // commands are in the app's main menu (see `LyrislandApp`) for when a
-        // Lyrisland window is active. Neither is a global hotkey, so other apps
-        // keep their own ⌘, ⌘? and ⌘Q.
         menu.addItem(.separator())
-        menu.addItem(NSMenuItem(title: String(localized: "menu.settings"), action: #selector(openSettings), keyEquivalent: ","))
-        menu.addItem(NSMenuItem(title: String(localized: "menu.help"), action: #selector(openHelp), keyEquivalent: "?"))
-        menu.addItem(NSMenuItem(title: String(localized: "menu.quit"), action: #selector(quitApp), keyEquivalent: "q"))
+        settingsMenuItem = NSMenuItem(title: String(localized: "menu.settings"), action: #selector(openSettings), keyEquivalent: "")
+        menu.addItem(settingsMenuItem!)
+        helpMenuItem = NSMenuItem(title: String(localized: "menu.help"), action: #selector(openHelp), keyEquivalent: "")
+        menu.addItem(helpMenuItem!)
+        quitMenuItem = NSMenuItem(title: String(localized: "menu.quit"), action: #selector(quitApp), keyEquivalent: "")
+        menu.addItem(quitMenuItem!)
 
         statusItem?.menu = menu
 
+        syncMenuItemShortcuts()
+        setupShortcuts()
+    }
+
+    /// Shows each shortcut on its item. While this menu is open they work as the
+    /// menu's own key equivalents, since all hotkeys are unregistered then.
+    private func syncMenuItemShortcuts() {
         toggleMenuItem?.setShortcut(for: .toggleLyrics)
-        KeyboardShortcuts.onKeyUp(for: .toggleLyrics) { [weak self] in
-            self?.toggleIsland()
-        }
+        settingsMenuItem?.setShortcut(for: .openSettings)
+        helpMenuItem?.setShortcut(for: .openHelp)
+        quitMenuItem?.setShortcut(for: .quitApp)
+    }
+
+    private func setupShortcuts() {
+        shortcuts = ShortcutRegistrar(actions: [
+            .toggleLyrics: { [weak self] in self?.toggleIsland() },
+            .openSettings: { [weak self] in self?.openSettings() },
+            .openHelp: { [weak self] in self?.openHelp() },
+            .quitApp: { [weak self] in self?.quitApp() },
+        ])
     }
 
     private func updateMenuInfo(state: SpotifyPlaybackState? = nil) {
@@ -440,10 +459,10 @@ extension AppDelegate: NSWindowDelegate {
 
 extension AppDelegate: NSMenuDelegate {
     func menuWillOpen(_: NSMenu) {
-        KeyboardShortcuts.disable(.toggleLyrics)
+        shortcuts?.isMenuOpen = true
     }
 
     func menuDidClose(_: NSMenu) {
-        KeyboardShortcuts.enable(.toggleLyrics)
+        shortcuts?.isMenuOpen = false
     }
 }

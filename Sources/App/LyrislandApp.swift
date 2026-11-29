@@ -10,9 +10,11 @@ struct LyrislandApp: App {
         // AppDelegate owns the real settings and help windows, so the stock
         // Settings… and Help items are replaced with ones that open those.
         //
-        // These key equivalents (and the stock ⌘Q) only fire while Lyrisland is
-        // the active app, i.e. while one of its windows is in front. They must
-        // never be global hotkeys, which would take them from every other app.
+        // These items, and the replaced Quit item, have no key equivalents on
+        // purpose. Their shortcuts are the in-app shortcuts the user sets in
+        // Settings → Shortcuts (see `KeyboardShortcuts.Name.activeNames`), and
+        // the shortcut recorder rejects any combination the main menu already
+        // uses, so with ⌘Q here Quit could never be set back to ⌘Q.
         Settings {
             EmptyView()
         }
@@ -21,13 +23,16 @@ struct LyrislandApp: App {
                 Button(String(localized: "menu.settings")) {
                     appDelegate.openSettings()
                 }
-                .keyboardShortcut(",")
+            }
+            CommandGroup(replacing: .appTermination) {
+                Button(String(localized: "menu.app_quit")) {
+                    NSApp.terminate(nil)
+                }
             }
             CommandGroup(replacing: .help) {
                 Button(String(localized: "menu.app_help")) {
                     appDelegate.openHelp()
                 }
-                .keyboardShortcut("?")
             }
         }
     }

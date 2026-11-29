@@ -1770,6 +1770,40 @@
         }
       }
     },
+    "menu.app_quit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit Lyrisland"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出 Lyrisland"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結束 Lyrisland"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyrisland を終了"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyrisland 종료"
+          }
+        }
+      }
+    },
     "lyrics.loading": {
       "localizations": {
         "en": {
@@ -3334,36 +3368,138 @@
         }
       }
     },
-    "settings.shortcuts.section": {
+    "settings.shortcuts.global.section": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keyboard Shortcuts"
+            "value": "Global Shortcuts"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "键盘快捷键"
+            "value": "全局快捷键"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "鍵盤快速鍵"
+            "value": "全域快速鍵"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "キーボードショートカット"
+            "value": "グローバルショートカット"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "키보드 단축키"
+            "value": "전역 단축키"
+          }
+        }
+      }
+    },
+    "settings.shortcuts.global.footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work in every app and take the combination away from all of them, so choose one that no other app uses."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在任何应用中都有效，并会在所有应用中接管这个组合键，请选择其他应用都没有使用的组合。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在任何應用程式中都有效，並會在所有應用程式中接管這個組合鍵，請選擇其他應用程式都沒有使用的組合。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "どのアプリでも有効で、すべてのアプリでこの組み合わせを横取りするため、他のアプリが使っていない組み合わせを選んでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모든 앱에서 작동하며 모든 앱에서 이 조합을 가로채므로, 다른 앱이 사용하지 않는 조합을 선택하세요."
+          }
+        }
+      }
+    },
+    "settings.shortcuts.in_app.section": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In-App Shortcuts"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用内快捷键"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "應用程式內快速鍵"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ内ショートカット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 내 단축키"
+          }
+        }
+      }
+    },
+    "settings.shortcuts.in_app.footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only work while Lyrisland is the active app, such as with its Settings window in front, or while its menu is open, so other apps keep these combinations."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅在 Lyrisland 为当前应用（例如设置窗口位于前台）或其菜单打开时有效，不会占用其他应用的这些组合键。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅在 Lyrisland 為目前使用中的應用程式（例如設定視窗位於前景）或其選單開啟時有效，不會佔用其他應用程式的這些組合鍵。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyrisland がアクティブなとき（設定ウィンドウが前面にあるときなど）や、そのメニューを開いているときのみ有効なため、他のアプリのこれらの組み合わせを妨げません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lyrisland가 활성 앱일 때(예: 설정 창이 앞에 있을 때)나 메뉴가 열려 있을 때만 작동하므로, 다른 앱의 같은 조합을 방해하지 않습니다."
           }
         }
       }
@@ -3402,36 +3538,138 @@
         }
       }
     },
-    "settings.shortcuts.footer": {
+    "settings.shortcuts.open_settings": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Works in every app and takes over this combination in all of them, so choose one that no other app uses. Settings (⌘,), Help (⌘?) and Quit (⌘Q) are fixed and only work while a Lyrisland window or menu is active."
+            "value": "Open Settings"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在任何 App 中都有效，并会在所有 App 中接管这个组合键，请选择其他 App 都没有使用的组合。设置（⌘,）、帮助（⌘?）和退出（⌘Q）固定不变，仅在 Lyrisland 的窗口或菜单处于活动状态时有效。"
+            "value": "打开设置"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在任何 App 中都有效，並會在所有 App 中接管這個組合鍵，請選擇其他 App 都沒有使用的組合。設定（⌘,）、輔助說明（⌘?）與結束（⌘Q）固定不變，僅在 Lyrisland 的視窗或選單處於使用中時有效。"
+            "value": "開啟設定"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "どのアプリでも有効で、すべてのアプリでこの組み合わせを横取りするため、他のアプリが使っていない組み合わせを選んでください。設定（⌘,）、ヘルプ（⌘?）、終了（⌘Q）は固定で、Lyrisland のウィンドウまたはメニューがアクティブなときにのみ有効です。"
+            "value": "設定を開く"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "모든 앱에서 작동하며 모든 앱에서 이 조합을 가로채므로, 다른 앱이 사용하지 않는 조합을 선택하세요. 설정(⌘,), 도움말(⌘?), 종료(⌘Q)는 고정되어 있으며 Lyrisland 창이나 메뉴가 활성화되어 있을 때만 작동합니다."
+            "value": "설정 열기"
+          }
+        }
+      }
+    },
+    "settings.shortcuts.open_help": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Help"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开帮助"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟輔助說明"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ヘルプを開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "도움말 열기"
+          }
+        }
+      }
+    },
+    "settings.shortcuts.quit_app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit App"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出应用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "結束應用程式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを終了"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 종료"
+          }
+        }
+      }
+    },
+    "settings.shortcuts.reset_all": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset All to Defaults"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部恢复默认"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部恢復預設值"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべてデフォルトにリセット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모두 기본값으로 초기화"
           }
         }
       }
@@ -3883,31 +4121,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show or hide the lyrics island from any app with a global shortcut. None is set by default; choose one in Settings › Shortcuts."
+            "value": "Show or hide the lyrics island from any app with a global shortcut. None is set by default; choose one in Settings → Shortcuts."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用全局快捷键在任何 App 中显示或隐藏歌词灵动岛。默认未设置，可在「设置 › 快捷键」中设置。"
+            "value": "用全局快捷键在任何应用中显示或隐藏歌词灵动岛。默认未设置，可在设置 → 快捷键中指定。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "用全域快速鍵在任何 App 中顯示或隱藏歌詞靈動島。預設未設定，可在「設定 › 快速鍵」中設定。"
+            "value": "用全域快速鍵在任何應用程式中顯示或隱藏歌詞靈動島。預設未設定，可在設定 → 快速鍵中指定。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "グローバルショートカットで、どのアプリからでも歌詞アイランドの表示/非表示を切り替え。デフォルトでは未設定のため、「設定 › ショートカット」で設定してください。"
+            "value": "グローバルショートカットで、どのアプリからでも歌詞アイランドの表示/非表示を切り替え。デフォルトでは未設定のため、設定 → ショートカットで設定してください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "전역 단축키로 어느 앱에서든 가사 아일랜드 표시/숨기기. 기본값은 없으며 '설정 › 단축키'에서 지정할 수 있습니다."
+            "value": "전역 단축키로 어느 앱에서든 가사 아일랜드 표시/숨기기. 기본값은 없으며 설정 → 단축키에서 지정할 수 있습니다."
           }
         }
       }

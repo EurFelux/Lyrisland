@@ -273,19 +273,56 @@ private struct LyricsTab: View {
 // MARK: - Shortcuts
 
 private struct ShortcutsTab: View {
+    private struct ShortcutEntry: Identifiable {
+        let id: String
+        let name: KeyboardShortcuts.Name
+        let label: LocalizedStringResource
+    }
+
+    private let globalEntries: [ShortcutEntry] = [
+        ShortcutEntry(id: "toggleLyrics", name: .toggleLyrics, label: "settings.shortcuts.toggle_lyrics"),
+    ]
+
+    private let inAppEntries: [ShortcutEntry] = [
+        ShortcutEntry(id: "openSettings", name: .openSettings, label: "settings.shortcuts.open_settings"),
+        ShortcutEntry(id: "openHelp", name: .openHelp, label: "settings.shortcuts.open_help"),
+        ShortcutEntry(id: "quitApp", name: .quitApp, label: "settings.shortcuts.quit_app"),
+    ]
+
     var body: some View {
         Form {
+            shortcutSection(globalEntries, title: "settings.shortcuts.global.section", footer: "settings.shortcuts.global.footer")
+            shortcutSection(inAppEntries, title: "settings.shortcuts.in_app.section", footer: "settings.shortcuts.in_app.footer")
+
             Section {
-                KeyboardShortcuts.Recorder(String(localized: "settings.shortcuts.toggle_lyrics"), name: .toggleLyrics)
-            } header: {
-                Text(String(localized: "settings.shortcuts.section"))
-            } footer: {
-                Text(String(localized: "settings.shortcuts.footer"))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                HStack {
+                    Spacer()
+                    Button(String(localized: "settings.shortcuts.reset_all")) {
+                        KeyboardShortcuts.reset(KeyboardShortcuts.Name.allCases)
+                    }
+                    Spacer()
+                }
             }
         }
         .formStyle(.grouped)
+    }
+
+    private func shortcutSection(
+        _ entries: [ShortcutEntry],
+        title: LocalizedStringResource,
+        footer: LocalizedStringResource
+    ) -> some View {
+        Section {
+            ForEach(entries) { entry in
+                KeyboardShortcuts.Recorder(String(localized: entry.label), name: entry.name)
+            }
+        } header: {
+            Text(String(localized: title))
+        } footer: {
+            Text(String(localized: footer))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
     }
 }
 

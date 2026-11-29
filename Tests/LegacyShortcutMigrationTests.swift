@@ -16,42 +16,59 @@ struct LegacyShortcutMigrationTests {
         defaults.set(json, forKey: LegacyShortcutMigration.storageKey(for: name))
     }
 
-    /// Defaults every 0.7.3 install has stored.
-    private func storeLegacyDefaults(in defaults: UserDefaults) throws {
-        try store(Shortcut(.l, modifiers: .command), as: "toggleLyrics", in: defaults)
-        try store(Shortcut(.comma, modifiers: .command), as: "openSettings", in: defaults)
-        try store(Shortcut(.slash, modifiers: [.command, .shift]), as: "openHelp", in: defaults)
-        try store(Shortcut(.q, modifiers: .command), as: "quitApp", in: defaults)
+    private func isDisabledMarker(_ name: String, in defaults: UserDefaults) -> Bool {
+        defaults.object(forKey: LegacyShortcutMigration.storageKey(for: name)) as? Bool == false
     }
 
-    @Test("Show/Hide Lyrics has no default global shortcut")
-    func toggleLyricsHasNoDefault() {
-        #expect(KeyboardShortcuts.Name.toggleLyrics.defaultShortcut == nil)
-    }
-
-    @Test("Clears the old ⌘L default and the retired Settings, Help and Quit shortcuts")
-    func clearsLegacyDefaults() throws {
+    @Test("Replaces the old global ⌘L for Show/Hide Lyrics with the disabled marker")
+    func clearsLegacyToggleDefault() throws {
         let defaults = makeDefaults()
-        try storeLegacyDefaults(in: defaults)
+        try store(Shortcut(.l, modifiers: .command), as: "toggleLyrics", in: defaults)
 
         LegacyShortcutMigration.run(defaults: defaults)
 
-        for name in ["toggleLyrics"] + LegacyShortcutMigration.retiredNames {
-            #expect(defaults.object(forKey: LegacyShortcutMigration.storageKey(for: name)) == nil, "\(name) was kept")
-        }
+        #expect(LegacyShortcutMigration.storedShortcut(named: "toggleLyrics", in: defaults) == nil)
+        #expect(isDisabledMarker("toggleLyrics", in: defaults))
         #expect(defaults.bool(forKey: LegacyShortcutMigration.completedKey))
+    }
+
+    @Test("Marks an unset Show/Hide Lyrics as disabled, so an older build can't seed ⌘L")
+    func marksUnsetToggleDisabled() {
+        let defaults = makeDefaults()
+
+        LegacyShortcutMigration.run(defaults: defaults)
+
+        #expect(isDisabledMarker("toggleLyrics", in: defaults))
     }
 
     @Test("Keeps a Show/Hide Lyrics shortcut the user chose")
     func keepsCustomToggleShortcut() throws {
         let defaults = makeDefaults()
         let custom = Shortcut(.l, modifiers: [.command, .option, .control])
-        try storeLegacyDefaults(in: defaults)
         try store(custom, as: "toggleLyrics", in: defaults)
 
         LegacyShortcutMigration.run(defaults: defaults)
 
         #expect(LegacyShortcutMigration.storedShortcut(named: "toggleLyrics", in: defaults) == custom)
+    }
+
+    @Test("Keeps Settings, Help and Quit, which become in-app shortcuts")
+    func keepsInAppShortcuts() throws {
+        let defaults = makeDefaults()
+        let stored: [String: Shortcut] = [
+            "openSettings": Shortcut(.comma, modifiers: .command),
+            "openHelp": Shortcut(.h, modifiers: [.command, .option]),
+            "quitApp": Shortcut(.q, modifiers: .command),
+        ]
+        for (name, shortcut) in stored {
+            try store(shortcut, as: name, in: defaults)
+        }
+
+        LegacyShortcutMigration.run(defaults: defaults)
+
+        for (name, shortcut) in stored {
+            #expect(LegacyShortcutMigration.storedShortcut(named: name, in: defaults) == shortcut, "\(name) changed")
+        }
     }
 
     @Test("Runs once, so ⌘L chosen again afterwards is kept")
@@ -78,5 +95,21 @@ struct LegacyShortcutMigrationTests {
         KeyboardShortcuts.setShortcut(shortcut, for: name)
 
         #expect(LegacyShortcutMigration.storedShortcut(named: name.rawValue, in: .standard) == shortcut)
+    }
+
+    /// The migration relies on KeyboardShortcuts reading `false` as "no shortcut"
+    /// and not seeding a name's default over it.
+    @Test("KeyboardShortcuts treats the disabled marker as no shortcut and keeps it")
+    @MainActor
+    func disabledMarkerBlocksDefault() {
+        let rawName = "legacyShortcutMigrationDisabledContractTest"
+        let key = LegacyShortcutMigration.storageKey(for: rawName)
+        defer { UserDefaults.standard.removeObject(forKey: key) }
+        UserDefaults.standard.set(false, forKey: key)
+
+        let name = KeyboardShortcuts.Name(rawName, default: Shortcut(.f19, modifiers: [.command, .option, .control, .shift]))
+
+        #expect(KeyboardShortcuts.getShortcut(for: name) == nil)
+        #expect(UserDefaults.standard.object(forKey: key) as? Bool == false)
     }
 }
