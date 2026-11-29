@@ -36,7 +36,7 @@ Lyrisland displays real-time Spotify lyrics at the top of your screen in a Dynam
 - **Multiple Lyrics Sources** — Fallback chain across 4 providers: LRCLIB → Musixmatch → SodaMusic → Netease, with drag-to-reorder priority and per-source enable/disable in Settings
 - **Flexible Positioning** — Snap to menu bar (attached) or free-drag anywhere on screen (detached), with position persisted across launches
 - **Background Styles** — Choose from solid color, album gradient, frosted glass, or dynamic gradient backgrounds
-- **Customizable Shortcuts** — View, rebind, or disable all keyboard shortcuts in Settings, with conflict detection and one-click reset
+- **Global Shortcut** — Show or hide the lyrics from any app with a shortcut you set in Settings (none by default, so it never takes over another app's shortcuts)
 - **RTL Support** — Automatic text direction detection for right-to-left languages (e.g. Arabic), with adaptive marquee scroll and alignment
 - **Multilingual UI** — Localized in English, 简体中文, 繁體中文, 日本語, 한국어
 - **No Login Required** — Reads playback state directly from the local Spotify client via AppleScript, no account authorization needed

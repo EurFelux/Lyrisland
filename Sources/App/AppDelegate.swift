@@ -21,6 +21,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Log.shared.cleanupOldLogs()
         logInfo("Lyrisland launched")
 
+        LegacyShortcutMigration.run()
         setupMenuBar()
 
         if appState.hasCompletedOnboarding {
@@ -77,9 +78,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var chooseLyricsMenuItem: NSMenuItem?
 
     private var toggleMenuItem: NSMenuItem?
-    private var settingsMenuItem: NSMenuItem?
-    private var helpMenuItem: NSMenuItem?
-    private var quitMenuItem: NSMenuItem?
 
     private func setupMenuBar() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -117,39 +115,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         toggleMenuItem = NSMenuItem(title: String(localized: "menu.show_hide"), action: #selector(toggleIsland), keyEquivalent: "")
         menu.addItem(toggleMenuItem!)
 
+        // Plain key equivalents: they only fire while this menu is open. The same
+        // commands are in the app's main menu (see `LyrislandApp`) for when a
+        // Lyrisland window is active. Neither is a global hotkey, so other apps
+        // keep their own ⌘, ⌘? and ⌘Q.
         menu.addItem(.separator())
-        settingsMenuItem = NSMenuItem(title: String(localized: "menu.settings"), action: #selector(openSettings), keyEquivalent: "")
-        menu.addItem(settingsMenuItem!)
-        helpMenuItem = NSMenuItem(title: String(localized: "menu.help"), action: #selector(openHelp), keyEquivalent: "")
-        menu.addItem(helpMenuItem!)
-        quitMenuItem = NSMenuItem(title: String(localized: "menu.quit"), action: #selector(quitApp), keyEquivalent: "")
-        menu.addItem(quitMenuItem!)
+        menu.addItem(NSMenuItem(title: String(localized: "menu.settings"), action: #selector(openSettings), keyEquivalent: ","))
+        menu.addItem(NSMenuItem(title: String(localized: "menu.help"), action: #selector(openHelp), keyEquivalent: "?"))
+        menu.addItem(NSMenuItem(title: String(localized: "menu.quit"), action: #selector(quitApp), keyEquivalent: "q"))
 
         statusItem?.menu = menu
 
-        syncMenuItemShortcuts()
-        setupGlobalShortcuts()
-    }
-
-    private func syncMenuItemShortcuts() {
         toggleMenuItem?.setShortcut(for: .toggleLyrics)
-        settingsMenuItem?.setShortcut(for: .openSettings)
-        helpMenuItem?.setShortcut(for: .openHelp)
-        quitMenuItem?.setShortcut(for: .quitApp)
-    }
-
-    private func setupGlobalShortcuts() {
         KeyboardShortcuts.onKeyUp(for: .toggleLyrics) { [weak self] in
             self?.toggleIsland()
-        }
-        KeyboardShortcuts.onKeyUp(for: .openSettings) { [weak self] in
-            self?.openSettings()
-        }
-        KeyboardShortcuts.onKeyUp(for: .openHelp) { [weak self] in
-            self?.openHelp()
-        }
-        KeyboardShortcuts.onKeyUp(for: .quitApp) { [weak self] in
-            self?.quitApp()
         }
     }
 
@@ -344,7 +323,7 @@ extension AppDelegate {
         }
     }
 
-    @objc private func openHelp() {
+    @objc func openHelp() {
         if let window = helpWindow {
             bringToFront(window)
         } else {
@@ -365,7 +344,7 @@ extension AppDelegate {
         }
     }
 
-    @objc private func openSettings() {
+    @objc func openSettings() {
         if let window = settingsWindow {
             bringToFront(window)
         } else {
@@ -424,7 +403,7 @@ extension AppDelegate {
     /// Shows an auxiliary window on top of whatever else is on screen.
     ///
     /// Lyrisland is an `LSUIElement` app, so it is never the active app when a
-    /// window is requested from the menu bar or a global shortcut. macOS 14 made
+    /// window is requested from its menu bar menu. macOS 14 made
     /// activation cooperative and routinely refuses an accessory app's request,
     /// which left the window buried behind the app the user was looking at.
     /// Switching to `.regular` for as long as a window is open makes the app a
@@ -461,10 +440,10 @@ extension AppDelegate: NSWindowDelegate {
 
 extension AppDelegate: NSMenuDelegate {
     func menuWillOpen(_: NSMenu) {
-        KeyboardShortcuts.disable(KeyboardShortcuts.Name.allCases)
+        KeyboardShortcuts.disable(.toggleLyrics)
     }
 
     func menuDidClose(_: NSMenu) {
-        KeyboardShortcuts.enable(KeyboardShortcuts.Name.allCases)
+        KeyboardShortcuts.enable(.toggleLyrics)
     }
 }
