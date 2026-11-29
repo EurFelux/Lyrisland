@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Lyrisland took ⌘, ⌘Q and ⇧⌘/ away from every other app, so ⌘, in Safari opened Lyrisland's settings and ⌘Q in any app quit Lyrisland: every shortcut was registered as a global hotkey. Settings → Shortcuts now separates global and in-app shortcuts. Settings, Help and Quit are in-app shortcuts: they keep their current combinations but only work while Lyrisland is the active app or its menu is open. Show/Hide Lyrics stays a global shortcut; new installs start with none set instead of taking ⌘L, and existing installs keep the combination they have (clear it in Settings → Shortcuts to give ⌘L back to browsers) (#116)
+- Quit could not be set back to ⌘Q (or Help to ⌘?) after being changed, because the shortcut recorder found the combination in the app menu's stock item (#116)
+
 ## 0.7.3 — 2026-11-20
 
 ### Fixed

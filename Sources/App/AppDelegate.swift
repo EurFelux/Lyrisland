@@ -80,6 +80,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settingsMenuItem: NSMenuItem?
     private var helpMenuItem: NSMenuItem?
     private var quitMenuItem: NSMenuItem?
+    private var shortcuts: ShortcutRegistrar?
 
     private func setupMenuBar() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -128,9 +129,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem?.menu = menu
 
         syncMenuItemShortcuts()
-        setupGlobalShortcuts()
+        setupShortcuts()
     }
 
+    /// Shows each shortcut on its item. While this menu is open they work as the
+    /// menu's own key equivalents, since all hotkeys are unregistered then.
     private func syncMenuItemShortcuts() {
         toggleMenuItem?.setShortcut(for: .toggleLyrics)
         settingsMenuItem?.setShortcut(for: .openSettings)
@@ -138,19 +141,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         quitMenuItem?.setShortcut(for: .quitApp)
     }
 
-    private func setupGlobalShortcuts() {
-        KeyboardShortcuts.onKeyUp(for: .toggleLyrics) { [weak self] in
-            self?.toggleIsland()
-        }
-        KeyboardShortcuts.onKeyUp(for: .openSettings) { [weak self] in
-            self?.openSettings()
-        }
-        KeyboardShortcuts.onKeyUp(for: .openHelp) { [weak self] in
-            self?.openHelp()
-        }
-        KeyboardShortcuts.onKeyUp(for: .quitApp) { [weak self] in
-            self?.quitApp()
-        }
+    private func setupShortcuts() {
+        shortcuts = ShortcutRegistrar(actions: [
+            .toggleLyrics: { [weak self] in self?.toggleIsland() },
+            .openSettings: { [weak self] in self?.openSettings() },
+            .openHelp: { [weak self] in self?.openHelp() },
+            .quitApp: { [weak self] in self?.quitApp() },
+        ])
     }
 
     private func updateMenuInfo(state: SpotifyPlaybackState? = nil) {
@@ -344,7 +341,7 @@ extension AppDelegate {
         }
     }
 
-    @objc private func openHelp() {
+    @objc func openHelp() {
         if let window = helpWindow {
             bringToFront(window)
         } else {
@@ -365,7 +362,7 @@ extension AppDelegate {
         }
     }
 
-    @objc private func openSettings() {
+    @objc func openSettings() {
         if let window = settingsWindow {
             bringToFront(window)
         } else {
@@ -424,7 +421,7 @@ extension AppDelegate {
     /// Shows an auxiliary window on top of whatever else is on screen.
     ///
     /// Lyrisland is an `LSUIElement` app, so it is never the active app when a
-    /// window is requested from the menu bar or a global shortcut. macOS 14 made
+    /// window is requested from its menu bar menu. macOS 14 made
     /// activation cooperative and routinely refuses an accessory app's request,
     /// which left the window buried behind the app the user was looking at.
     /// Switching to `.regular` for as long as a window is open makes the app a
@@ -461,10 +458,10 @@ extension AppDelegate: NSWindowDelegate {
 
 extension AppDelegate: NSMenuDelegate {
     func menuWillOpen(_: NSMenu) {
-        KeyboardShortcuts.disable(KeyboardShortcuts.Name.allCases)
+        shortcuts?.isMenuOpen = true
     }
 
     func menuDidClose(_: NSMenu) {
-        KeyboardShortcuts.enable(KeyboardShortcuts.Name.allCases)
+        shortcuts?.isMenuOpen = false
     }
 }
