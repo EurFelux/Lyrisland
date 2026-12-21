@@ -30,7 +30,7 @@ struct OnboardingView: View {
                 case 0:
                     welcomeStep
                 case 1:
-                    spotifyCheckStep
+                    playerStep
                 case 2:
                     permissionStep
                 default:
@@ -83,20 +83,29 @@ struct OnboardingView: View {
         }
     }
 
-    private var spotifyCheckStep: some View {
+    private var playerStep: some View {
         VStack(alignment: .leading, spacing: 12) {
-            stepTitle(String(localized: "onboarding.spotify_check"))
+            stepTitle(String(localized: "onboarding.player_check"))
 
-            let status = appState.spotifyStatus
+            Picker(String(localized: "onboarding.player_check"), selection: playerSelection) {
+                ForEach(PlayerKind.allCases) { player in
+                    Text(player.displayName).tag(player)
+                }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+
+            let player = appState.player
+            let status = appState.playerStatus
             HStack(spacing: 12) {
                 Image(systemName: statusIcon(for: status))
                     .font(.system(size: 28))
                     .foregroundStyle(statusColor(for: status))
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(statusTitle(for: status))
+                    Text(statusTitle(for: status, player: player))
                         .font(.system(size: 14, weight: .medium))
                         .foregroundStyle(.white)
-                    Text(statusSubtitle(for: status))
+                    Text(statusSubtitle(for: status, player: player))
                         .font(.system(size: 12))
                         .foregroundStyle(.white.opacity(0.5))
                 }
@@ -105,12 +114,9 @@ struct OnboardingView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: 10).fill(.white.opacity(0.06)))
 
-            if status == .notRunning || status == .notInstalled {
-                Button(String(localized: "onboarding.open_spotify")) {
-                    NSWorkspace.shared.open(URL(string: "spotify:")!)
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                        appState.refresh()
-                    }
+            if status == .notRunning {
+                Button(String(localized: "onboarding.open_player \(player.displayName)")) {
+                    open(player)
                 }
                 .buttonStyle(.plain)
                 .foregroundStyle(.green)
@@ -121,7 +127,32 @@ struct OnboardingView: View {
                 .foregroundStyle(.white.opacity(0.5))
                 .font(.system(size: 12))
         }
-        .onAppear { appState.refresh() }
+        .onAppear {
+            // Preselect only before any choice is stored, so a choice survives going back or relaunching.
+            if UserDefaults.standard.string(forKey: PlayerKind.defaultsKey) == nil {
+                appState.player = PlayerKind.onboardingDefault(spotifyInstalled: appState.isInstalled(.spotify))
+            }
+            appState.refresh()
+        }
+    }
+
+    /// Refreshes the status for the newly picked player.
+    private var playerSelection: Binding<PlayerKind> {
+        Binding(
+            get: { appState.player },
+            set: { player in
+                appState.player = player
+                appState.refresh()
+            }
+        )
+    }
+
+    private func open(_ player: PlayerKind) {
+        guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: player.bundleIdentifier) else { return }
+        NSWorkspace.shared.openApplication(at: url, configuration: NSWorkspace.OpenConfiguration())
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            appState.refresh()
+        }
     }
 
     private var permissionStep: some View {
@@ -129,7 +160,7 @@ struct OnboardingView: View {
             stepTitle(String(localized: "onboarding.permission"))
             stepItem(
                 icon: "lock.shield",
-                text: String(localized: "onboarding.permission.desc")
+                text: String(localized: "onboarding.permission.desc \(appState.player.displayName)")
             )
             stepItem(
                 icon: "hand.tap",
@@ -142,7 +173,7 @@ struct OnboardingView: View {
                     .frame(width: 8, height: 8)
                 Text(appState.permissionStatus == .granted
                     ? String(localized: "onboarding.permission.granted")
-                    : String(localized: "onboarding.permission.pending"))
+                    : String(localized: "onboarding.permission.pending \(appState.player.displayName)"))
                     .font(.system(size: 12))
                     .foregroundStyle(.white.opacity(0.6))
             }
@@ -205,7 +236,7 @@ struct OnboardingView: View {
         }
     }
 
-    private func statusIcon(for status: AppState.SpotifyStatus) -> String {
+    private func statusIcon(for status: AppState.PlayerStatus) -> String {
         switch status {
         case .notInstalled: "xmark.circle.fill"
         case .notRunning: "moon.circle.fill"
@@ -213,7 +244,7 @@ struct OnboardingView: View {
         }
     }
 
-    private func statusColor(for status: AppState.SpotifyStatus) -> Color {
+    private func statusColor(for status: AppState.PlayerStatus) -> Color {
         switch status {
         case .notInstalled: .red
         case .notRunning: .orange
@@ -221,19 +252,19 @@ struct OnboardingView: View {
         }
     }
 
-    private func statusTitle(for status: AppState.SpotifyStatus) -> String {
+    private func statusTitle(for status: AppState.PlayerStatus, player: PlayerKind) -> String {
         switch status {
-        case .notInstalled: String(localized: "onboarding.spotify.not_found")
-        case .notRunning: String(localized: "onboarding.spotify.not_running")
-        case .running: String(localized: "onboarding.spotify.running")
+        case .notInstalled: String(localized: "onboarding.player.not_found \(player.displayName)")
+        case .notRunning: String(localized: "onboarding.player.not_running \(player.displayName)")
+        case .running: String(localized: "onboarding.player.running \(player.displayName)")
         }
     }
 
-    private func statusSubtitle(for status: AppState.SpotifyStatus) -> String {
+    private func statusSubtitle(for status: AppState.PlayerStatus, player: PlayerKind) -> String {
         switch status {
-        case .notInstalled: String(localized: "onboarding.spotify.install_hint")
-        case .notRunning: String(localized: "onboarding.spotify.launch_hint")
-        case .running: String(localized: "onboarding.spotify.ready_hint")
+        case .notInstalled: String(localized: "onboarding.player.install_hint \(player.displayName)")
+        case .notRunning: String(localized: "onboarding.player.launch_hint \(player.displayName)")
+        case .running: String(localized: "onboarding.player.ready_hint")
         }
     }
 }

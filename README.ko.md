@@ -9,12 +9,13 @@
 </p>
 
 <p align="center">
-  macOS용 다이나믹 아일랜드 스타일 Spotify 실시간 가사 표시
+  macOS용 다이나믹 아일랜드 스타일 Spotify / Apple Music 실시간 가사 표시
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-14.0%2B-blue" alt="macOS 14.0+">
   <img src="https://img.shields.io/badge/Spotify-Desktop-1DB954?logo=spotify&logoColor=white" alt="Spotify">
+  <img src="https://img.shields.io/badge/Apple%20Music-Music.app-FA243C?logo=applemusic&logoColor=white" alt="Apple Music">
 </p>
 
 <p align="center">
@@ -25,7 +26,7 @@
 
 ## Lyrisland이란?
 
-Lyrisland은 화면 상단에 다이나믹 아일랜드(Dynamic Island) 스타일로 Spotify에서 재생 중인 가사를 실시간으로 표시합니다. 가사는 음악과 정확하게 동기화되며, 가볍고 우아하게 데스크톱에 상주합니다.
+Lyrisland은 화면 상단에 다이나믹 아일랜드(Dynamic Island) 스타일로 Spotify 또는 Apple Music에서 재생 중인 가사를 실시간으로 표시합니다. 가사는 음악과 정확하게 동기화되며, 가볍고 우아하게 데스크톱에 상주합니다.
 
 ## 기능
 
@@ -39,7 +40,8 @@ Lyrisland은 화면 상단에 다이나믹 아일랜드(Dynamic Island) 스타�
 - **단축키 커스터마이즈** — 설정에서 모든 키보드 단축키 확인·재바인딩·비활성화 가능. 충돌 감지 및 원클릭 초기화 지원
 - **RTL 지원** — 오른쪽에서 왼쪽 언어(아랍어 등) 자동 감지, 마키 스크롤과 정렬이 자동 적응
 - **다국어 UI** — English、简体中文、繁體中文、日本語、한국어
-- **로그인 불필요** — AppleScript로 로컬 Spotify 클라이언트에서 직접 재생 상태를 읽어, 계정 인증 불필요
+- **Spotify 및 Apple Music** — Spotify 데스크톱 앱 또는 음악 앱을 따라갑니다. 처음 설정할 때 선택하고, 설정 → 일반에서 언제든지 전환할 수 있습니다
+- **로그인 불필요** — AppleScript로 로컬 Spotify 또는 음악 앱에서 직접 재생 상태를 읽어, 계정 인증 불필요
 - **경량 상주** — 메뉴 막대에서만 실행, Dock 아이콘 없음, 최소한의 리소스 사용
 
 ## 설치
@@ -95,20 +97,20 @@ brew upgrade lyrisland
 
 ## 시작하기
 
-1. [Spotify 데스크톱 앱](https://www.spotify.com/download/)이 설치되어 있는지 확인
-2. Lyrisland을 실행
+1. 사용하는 플레이어가 설치되어 있는지 확인: [Spotify 데스크톱 앱](https://www.spotify.com/download/) 또는 Apple Music(macOS 기본 음악 앱)
+2. Lyrisland을 실행하고 플레이어를 선택
 3. 처음 실행 시 macOS에서 자동화 권한을 요청합니다 — 허용해 주세요
-4. Spotify에서 노래를 재생하면 화면 상단에 가사가 자동으로 표시됩니다
+4. 플레이어에서 노래를 재생하면 화면 상단에 가사가 자동으로 표시됩니다
 
 ## 요구 사항
 
 - macOS 14.0 (Sonoma) 이상
-- Spotify 데스크톱 클라이언트
+- Spotify 데스크톱 클라이언트 또는 음악 앱(Apple Music)
 
 ## FAQ
 
-**Q: Spotify 계정 로그인이 필요한가요?**
-아닙니다. Lyrisland은 로컬 Spotify 클라이언트에서 재생 정보를 읽기 때문에 계정 인증이 필요 없습니다.
+**Q: Spotify나 Apple Music 계정 로그인이 필요한가요?**
+아닙니다. Lyrisland은 로컬 앱에서 재생 정보를 읽기 때문에 계정 인증이 필요 없습니다.
 
 **Q: 일부 노래에 가사가 표시되지 않는 이유는?**
 가사는 서드파티 공개 데이터베이스에서 가져옵니다. 비주류 곡이나 인스트루멘탈은 아직 수록되지 않았을 수 있습니다.
@@ -117,7 +119,7 @@ brew upgrade lyrisland
 메뉴 막대 아이콘에서 오프셋 조정을 사용하세요(`[` / `]` 키, ±0.5초씩).
 
 **Q: Apple Music을 지원하나요?**
-현재는 Spotify만 지원합니다.
+네. 처음 설정할 때나 설정 → 일반에서 Apple Music을 선택하세요. Apple Music 자체 가사는 다른 앱에서 사용할 수 없으므로, 가사는 Spotify와 마찬가지로 서드파티 소스에서 가져옵니다.
 
 ## Credits
 

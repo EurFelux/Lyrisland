@@ -35,12 +35,10 @@ struct ArtworkView: View {
     }
 
     private func loadImage() async {
-        guard let trackId,
-              let url = artworkURL
-        else {
+        guard let trackId else {
             image = nil
             return
         }
-        image = await ArtworkCache.shared.image(for: trackId, url: url)
+        image = await ArtworkCache.shared.image(for: trackId, url: artworkURL)
     }
 }

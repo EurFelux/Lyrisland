@@ -211,31 +211,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reads playback info from the Spotify desktop app via macOS Automation — no account login needed."
+            "value": "Reads playback info from the Spotify desktop app or Apple Music via macOS Automation — no account login needed."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "通过 macOS 自动化功能读取 Spotify 桌面客户端的播放信息，无需登录账号。"
+            "value": "通过 macOS 自动化功能读取 Spotify 桌面客户端或 Apple Music 的播放信息，无需登录账号。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "透過 macOS 自動化功能讀取 Spotify 桌面客戶端的播放資訊，無需登入帳號。"
+            "value": "透過 macOS 自動化功能讀取 Spotify 桌面客戶端或 Apple Music 的播放資訊，無需登入帳號。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS オートメーションを通じて Spotify デスクトップアプリから再生情報を取得します。アカウントログインは不要です。"
+            "value": "macOS オートメーションを通じて Spotify デスクトップアプリまたは Apple Music から再生情報を取得します。アカウントログインは不要です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS 자동화를 통해 Spotify 데스크톱 앱에서 재생 정보를 읽습니다. 계정 로그인이 필요 없습니다."
+            "value": "macOS 자동화를 통해 Spotify 데스크톱 앱 또는 Apple Music에서 재생 정보를 읽습니다. 계정 로그인이 필요 없습니다."
           }
         }
       }
@@ -308,70 +308,70 @@
         }
       }
     },
-    "onboarding.spotify_check": {
+    "onboarding.player_check": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify Desktop App"
+            "value": "Music Player"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 桌面客户端"
+            "value": "音乐播放器"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 桌面客戶端"
+            "value": "音樂播放器"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify デスクトップアプリ"
+            "value": "音楽プレーヤー"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 데스크톱 앱"
+            "value": "음악 플레이어"
           }
         }
       }
     },
-    "onboarding.open_spotify": {
+    "onboarding.open_player %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Spotify"
+            "value": "Open %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打开 Spotify"
+            "value": "打开 %@"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "開啟 Spotify"
+            "value": "開啟 %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify を開く"
+            "value": "%@ を開く"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 열기"
+            "value": "%@ 열기"
           }
         }
       }
@@ -444,36 +444,36 @@
         }
       }
     },
-    "onboarding.permission.desc": {
+    "onboarding.permission.desc %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS requires your approval to let this app communicate with Spotify."
+            "value": "macOS requires your approval to let this app communicate with %@."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS 需要你的授权，以便本应用与 Spotify 通信。"
+            "value": "macOS 需要你的授权，以便本应用与 %@ 通信。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS 需要您的授權，以便本應用程式與 Spotify 通訊。"
+            "value": "macOS 需要您的授權，以便本應用程式與 %@ 通訊。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このアプリが Spotify と通信するには、macOS の許可が必要です。"
+            "value": "このアプリが %@ と通信するには、macOS の許可が必要です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "이 앱이 Spotify와 통신하려면 macOS 승인이 필요합니다."
+            "value": "이 앱이 %@와(과) 통신하려면 macOS 승인이 필요합니다."
           }
         }
       }
@@ -546,36 +546,36 @@
         }
       }
     },
-    "onboarding.permission.pending": {
+    "onboarding.permission.pending %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Permission will be requested when Spotify is accessed"
+            "value": "Permission will be requested when %@ is accessed"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "访问 Spotify 时将请求权限"
+            "value": "访问 %@ 时将请求权限"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "存取 Spotify 時將請求權限"
+            "value": "存取 %@ 時將請求權限"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify へのアクセス時に権限がリクエストされます"
+            "value": "%@ へのアクセス時に権限がリクエストされます"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify에 접근할 때 권한이 요청됩니다"
+            "value": "%@에 접근할 때 권한이 요청됩니다"
           }
         }
       }
@@ -716,177 +716,177 @@
         }
       }
     },
-    "onboarding.spotify.not_found": {
+    "onboarding.player.not_found %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify not found"
+            "value": "%@ not found"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "未找到 Spotify"
+            "value": "未找到 %@"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "找不到 Spotify"
+            "value": "找不到 %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify が見つかりません"
+            "value": "%@ が見つかりません"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify를 찾을 수 없습니다"
+            "value": "%@을(를) 찾을 수 없습니다"
           }
         }
       }
     },
-    "onboarding.spotify.not_running": {
+    "onboarding.player.not_running %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify is not running"
+            "value": "%@ is not running"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 未在运行"
+            "value": "%@ 未在运行"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 未在執行"
+            "value": "%@ 未在執行"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify が起動していません"
+            "value": "%@ が起動していません"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify가 실행 중이 아닙니다"
+            "value": "%@이(가) 실행 중이 아닙니다"
           }
         }
       }
     },
-    "onboarding.spotify.running": {
+    "onboarding.player.running %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify is running"
+            "value": "%@ is running"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 运行中"
+            "value": "%@ 运行中"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 執行中"
+            "value": "%@ 執行中"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 起動中"
+            "value": "%@ 起動中"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify 실행 중"
+            "value": "%@ 실행 중"
           }
         }
       }
     },
-    "onboarding.spotify.install_hint": {
+    "onboarding.player.install_hint %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Please install the Spotify desktop app first."
+            "value": "Please install %@ first."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请先安装 Spotify 桌面客户端。"
+            "value": "请先安装 %@。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請先安裝 Spotify 桌面客戶端。"
+            "value": "請先安裝 %@。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "先に Spotify デスクトップアプリをインストールしてください。"
+            "value": "先に %@ をインストールしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "먼저 Spotify 데스크톱 앱을 설치해 주세요."
+            "value": "먼저 %@을(를) 설치해 주세요."
           }
         }
       }
     },
-    "onboarding.spotify.launch_hint": {
+    "onboarding.player.launch_hint %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Launch Spotify and play a song to get started."
+            "value": "Launch %@ and play a song to get started."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "启动 Spotify 并播放一首歌曲即可开始。"
+            "value": "启动 %@ 并播放一首歌曲即可开始。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "啟動 Spotify 並播放一首歌曲即可開始。"
+            "value": "啟動 %@ 並播放一首歌曲即可開始。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify を起動して曲を再生すると開始できます。"
+            "value": "%@ を起動して曲を再生すると開始できます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify를 실행하고 노래를 재생하면 시작됩니다."
+            "value": "%@을(를) 실행하고 노래를 재생하면 시작됩니다."
           }
         }
       }
     },
-    "onboarding.spotify.ready_hint": {
+    "onboarding.player.ready_hint": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -1974,36 +1974,36 @@
         }
       }
     },
-    "lyrics.play_to_start": {
+    "lyrics.play_to_start %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play a song in Spotify to start"
+            "value": "Play a song in %@ to start"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Spotify 播放歌曲即可开始"
+            "value": "在 %@ 播放歌曲即可开始"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "在 Spotify 播放歌曲即可開始"
+            "value": "在 %@ 播放歌曲即可開始"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify で曲を再生して開始"
+            "value": "%@ で曲を再生して開始"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spotify에서 노래를 재생하여 시작하세요"
+            "value": "%@에서 노래를 재생하여 시작하세요"
           }
         }
       }
@@ -2310,6 +2310,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "분리"
+          }
+        }
+      }
+    },
+    "settings.general.player_section": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music Player"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音乐播放器"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音樂播放器"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音楽プレーヤー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음악 플레이어"
+          }
+        }
+      }
+    },
+    "settings.general.player": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Player"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放器"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放器"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プレーヤー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "플레이어"
           }
         }
       }
@@ -4078,6 +4146,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "가사 오프셋 — 가사가 맞지 않을 때 타이밍을 조정합니다. ±0.5초 버튼 또는 ⌘[ / ⌘] 단축키를 사용하세요."
+          }
+        }
+      }
+    },
+    "help.settings.player": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music Player — choose whether lyrics follow Spotify or Apple Music."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音乐播放器 — 选择歌词跟随 Spotify 还是 Apple Music。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音樂播放器 — 選擇歌詞跟隨 Spotify 還是 Apple Music。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音楽プレーヤー — 歌詞を Spotify と Apple Music のどちらに合わせるかを選択します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "음악 플레이어 — 가사가 Spotify와 Apple Music 중 어느 쪽을 따를지 선택합니다."
           }
         }
       }

@@ -9,12 +9,13 @@
 </p>
 
 <p align="center">
-  macOS 灵动岛风格的 Spotify 实时歌词显示
+  macOS 灵动岛风格的 Spotify / Apple Music 实时歌词显示
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-14.0%2B-blue" alt="macOS 14.0+">
   <img src="https://img.shields.io/badge/Spotify-Desktop-1DB954?logo=spotify&logoColor=white" alt="Spotify">
+  <img src="https://img.shields.io/badge/Apple%20Music-Music.app-FA243C?logo=applemusic&logoColor=white" alt="Apple Music">
 </p>
 
 <p align="center">
@@ -25,7 +26,7 @@
 
 ## What is Lyrisland?
 
-Lyrisland 在屏幕顶部以灵动岛（Dynamic Island）的形式，实时展示 Spotify 正在播放的歌词。歌词与音乐精准同步，轻巧优雅，常驻桌面。
+Lyrisland 在屏幕顶部以灵动岛（Dynamic Island）的形式，实时展示 Spotify 或 Apple Music 正在播放的歌词。歌词与音乐精准同步，轻巧优雅，常驻桌面。
 
 ## Features
 
@@ -39,7 +40,8 @@ Lyrisland 在屏幕顶部以灵动岛（Dynamic Island）的形式，实时展�
 - **快捷键自定义** — 在设置中查看、重新绑定或禁用所有快捷键，支持冲突检测和一键恢复默认
 - **RTL 支持** — 自动检测从右到左书写语言（如阿拉伯语），跑马灯滚动和对齐方式自适应
 - **多语言界面** — English、简体中文、繁體中文、日本語、한국어
-- **无需登录** — 通过 AppleScript 直接读取本地 Spotify 客户端状态，无需账号授权
+- **Spotify 与 Apple Music** — 跟随 Spotify 桌面客户端或"音乐" App 播放；首次设置时选择，之后可随时在设置 → 通用中切换
+- **无需登录** — 通过 AppleScript 直接读取本地 Spotify 或"音乐" App 的状态，无需账号授权
 - **轻量常驻** — 仅在菜单栏运行，不占用 Dock 栏，低资源占用
 
 ## 安装
@@ -95,20 +97,20 @@ brew upgrade lyrisland
 
 ## Getting Started
 
-1. 确保已安装 [Spotify 桌面客户端](https://www.spotify.com/download/)
-2. 打开 Lyrisland
+1. 确保已安装你使用的播放器：[Spotify 桌面客户端](https://www.spotify.com/download/)，或 Apple Music（macOS 自带的"音乐" App）
+2. 打开 Lyrisland 并选择播放器
 3. 首次启动时，macOS 会请求自动化权限 — 请点击允许
-4. 在 Spotify 播放一首歌，歌词将自动出现在屏幕顶部
+4. 在播放器中播放一首歌，歌词将自动出现在屏幕顶部
 
 ## Requirements
 
 - macOS 14.0 (Sonoma) 或更高版本
-- Spotify 桌面客户端
+- Spotify 桌面客户端，或"音乐" App（Apple Music）
 
 ## FAQ
 
-**Q: 需要登录 Spotify 账号吗？**
-不需要。Lyrisland 读取本地 Spotify 客户端的播放信息，不涉及账号授权。
+**Q: 需要登录 Spotify 或 Apple Music 账号吗？**
+不需要。Lyrisland 读取本地 App 的播放信息，不涉及账号授权。
 
 **Q: 为什么有些歌没有歌词？**
 歌词来自第三方公开数据库，冷门曲目或纯音乐可能暂无收录。
@@ -117,7 +119,7 @@ brew upgrade lyrisland
 在菜单栏图标中使用偏移量调整（`[` / `]` 键，每次 ±0.5 秒）。
 
 **Q: 支持 Apple Music 吗？**
-目前仅支持 Spotify。
+支持。在首次设置或设置 → 通用中选择 Apple Music 即可。歌词与 Spotify 一样来自第三方歌词源，因为 Apple Music 自带的歌词无法提供给其他应用。
 
 ## Credits
 

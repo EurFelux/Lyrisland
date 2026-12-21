@@ -50,7 +50,7 @@ struct IslandBackgroundView: View {
     }
 
     private func loadAlbumColors() async {
-        guard let trackId, let artworkURL else {
+        guard let trackId else {
             albumColors = []
             return
         }

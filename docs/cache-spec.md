@@ -84,7 +84,7 @@ private let cache = Cache<String, SyncedLyrics>(
 )
 ```
 
-- Key: Spotify track ID
+- Key: track ID (Spotify's track URI, or `applemusic:` + Music.app's persistent ID)
 - Serializer: JSON (SyncedLyrics conforms to `Codable`)
 - Pattern: `cache.get()` for lookup, `cache.set()` for store after provider fetch
 - Disk: `~/Library/Caches/com.wangjiyuan.Lyrisland/Lyrics/`
@@ -104,9 +104,10 @@ private let dataCache = Cache<String, Data>(
 )
 ```
 
-- Key: Spotify track ID
+- Key: track ID (same as the lyrics cache)
 - Serializer: pass-through (images stored as raw bytes)
 - Pattern: `dataCache.value(forKey:fetch:)` with URL fetch closure; `NSImage` decoded once, held in L0 `imageCache`
+- Players without an artwork URL (Apple Music): `prefetchImage(for:fetch:)` stores the image data the player returns before the track is published, re-encoded as a JPEG at most `maxStoredPixelSize` (400) pixels on its longest side because Music.app returns the original file, often a PNG of over 1 MB; `image(for:url: nil)` then reads only the caches
 - Disk: `~/Library/Caches/com.wangjiyuan.Lyrisland/Artwork/`
 - Note: L0 exists because `NSImage(data:)` is expensive; generic `Cache` stores `Data`, `ArtworkCache` adds a decoded-image layer on top
 

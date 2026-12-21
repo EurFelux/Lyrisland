@@ -71,13 +71,13 @@ struct CompactLyricsView: View {
             return String(localized: "lyrics.not_available")
         }
 
-        // Paused with a known position (Spotify running but paused)
+        // Paused with a known position (player running but paused)
         if syncEngine.position > 0 {
             return String(localized: "lyrics.paused")
         }
 
-        // Spotify not running or no track
-        return String(localized: "lyrics.play_to_start")
+        // Player not running or no track
+        return String(localized: "lyrics.play_to_start \(appState.player.displayName)")
     }
 
     private var displayTextOpacity: Color {

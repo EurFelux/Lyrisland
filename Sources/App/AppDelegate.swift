@@ -1,4 +1,5 @@
 import AppKit
+import Combine
 import KeyboardShortcuts
 import SwiftUI
 
@@ -12,7 +13,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var auxiliaryWindows = AuxiliaryWindowRegistry()
     private var colorPanelObservation: NSKeyValueObservation?
     private var statusItem: NSStatusItem?
-    private let spotifyService = SpotifyAppleScriptService()
+    private var playbackSource: (any PlaybackSource)?
+    private var playerSubscription: AnyCancellable?
     let lyricsManager = LyricsManager()
     private let syncEngine = PlaybackSyncEngine()
     private let appState = AppState()
@@ -65,9 +67,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func launchMainUI() {
         syncEngine.lyricsManager = lyricsManager
-        syncEngine.spotifyService = spotifyService
         setupIslandPanel()
-        startPlaybackMonitoring()
+        // The current player starts the polling; later values come from Settings → General.
+        playerSubscription = appState.$player.removeDuplicates().sink { [weak self] player in
+            self?.switchPlayer(to: player)
+        }
+    }
+
+    /// Follows `player` from now on and drops what the previous player was playing, so the island never
+    /// shows its track or lyrics as if the new player were playing them.
+    private func switchPlayer(to player: PlayerKind) {
+        guard player != playbackSource?.player else { return }
+        logInfo("Following player: \(player.displayName)")
+        let source = player.makeSource()
+        playbackSource = source
+        syncEngine.playbackSource = source
+        lastTrackId = nil
+        lyricsPickerWindow?.close()
+        lyricsPickerWindow = nil
+        lyricsManager.clear()
+        syncOffsetToDefaults()
+        syncEngine.clearTrack()
+        updateMenuInfo()
+        // Look for the new player right away instead of waiting out a slow poll interval.
+        setPollRate(.playing)
+        pollPlayer()
     }
 
     // MARK: - Menu Bar
@@ -150,7 +174,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ])
     }
 
-    private func updateMenuInfo(state: SpotifyPlaybackState? = nil) {
+    private func updateMenuInfo(state: PlaybackState? = nil) {
         if let state {
             trackMenuItem?.title = "\(state.title) — \(state.artist)"
         } else {
@@ -236,15 +260,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private enum PollRate: TimeInterval {
         case playing = 0.2 // 200ms — smooth sync
         case paused = 1.0 // 1s — just watch for resume
-        case notRunning = 3.0 // 3s — check if Spotify launched
+        case notRunning = 3.0 // 3s — check if the player launched
     }
 
     private var pollTimer: Timer?
     private var currentPollRate: PollRate = .notRunning
-
-    private func startPlaybackMonitoring() {
-        setPollRate(.playing)
-    }
 
     private func setPollRate(_ rate: PollRate) {
         guard rate != currentPollRate else { return }
@@ -252,17 +272,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         currentPollRate = rate
         pollTimer?.invalidate()
         pollTimer = Timer.scheduledTimer(withTimeInterval: rate.rawValue, repeats: true) { [weak self] _ in
-            Task { @MainActor in self?.pollSpotify() }
+            Task { @MainActor in self?.pollPlayer() }
         }
         RunLoop.main.add(pollTimer!, forMode: .common)
     }
 
     private var lastTrackId: String?
     private var pollCount: Int = 0
+    /// Set while a poll reads the player. Reading a new track's artwork can outlast the poll interval, and
+    /// an overlapping poll would see the same track change and load its lyrics a second time.
+    private var isReadingPlayer = false
 
-    private func pollSpotify() {
+    private func pollPlayer() {
+        guard let source = playbackSource, !isReadingPlayer else { return }
+        isReadingPlayer = true
         Task {
-            guard let state = await spotifyService.fetchPlaybackState() else {
+            let state = await source.fetchPlaybackState()
+            // A player without artwork URLs has the image cached before the track is published,
+            // so the artwork views find it when they load for the new track ID.
+            if let state, state.trackId != lastTrackId, state.artworkURL == nil {
+                await ArtworkCache.shared.prefetchImage(for: state.trackId) {
+                    await source.fetchArtworkData(forTrackId: state.trackId)
+                }
+            }
+            isReadingPlayer = false
+
+            // The player changed while this poll was running: its result belongs to the previous one.
+            guard source.player == playbackSource?.player else { return }
+            guard let state else {
                 syncEngine.calibrate(position: 0, isPlaying: false)
                 setPollRate(.notRunning)
                 return
@@ -282,14 +319,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 lyricsPickerWindow = nil
                 lyricsManager.resetOffset()
                 UserDefaults.standard.set(0.0, forKey: "currentLyricsOffset")
-                let track = TrackInfo(
-                    id: state.trackId,
-                    title: state.title,
-                    artist: state.artist,
-                    album: state.album,
-                    durationMs: state.durationMs
-                )
-                await lyricsManager.loadLyrics(for: track)
+                await lyricsManager.loadLyrics(for: state.track)
+                // The player may have changed while the lyrics loaded; the menu must not show this track then.
+                guard source.player == playbackSource?.player else { return }
             }
 
             // Refresh menu bar info periodically (every ~1s when playing)

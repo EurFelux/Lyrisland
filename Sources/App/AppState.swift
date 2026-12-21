@@ -6,7 +6,7 @@ import SwiftUI
 /// Tracks the overall app readiness state for onboarding and status display.
 @MainActor
 final class AppState: ObservableObject {
-    enum SpotifyStatus: Equatable {
+    enum PlayerStatus: Equatable {
         case notInstalled
         case notRunning
         case running
@@ -18,7 +18,11 @@ final class AppState: ObservableObject {
         case denied
     }
 
-    @Published private(set) var spotifyStatus: SpotifyStatus = .notRunning
+    @Published private(set) var playerStatus: PlayerStatus = .notRunning
+    @Published var player: PlayerKind {
+        didSet { UserDefaults.standard.set(player.rawValue, forKey: PlayerKind.defaultsKey) }
+    }
+
     @Published private(set) var permissionStatus: PermissionStatus = .unknown
     @Published var hasCompletedOnboarding: Bool {
         didSet { UserDefaults.standard.set(hasCompletedOnboarding, forKey: "hasCompletedOnboarding") }
@@ -58,6 +62,7 @@ final class AppState: ObservableObject {
 
     init() {
         hasCompletedOnboarding = UserDefaults.standard.bool(forKey: "hasCompletedOnboarding")
+        player = PlayerKind.stored()
         dualLineMode = UserDefaults.standard.bool(forKey: "dualLineMode")
         // Default to true for new installs (key absent returns false, so use register)
         UserDefaults.standard.register(defaults: [
@@ -90,6 +95,8 @@ final class AppState: ObservableObject {
                 if backgroundStyle != newBgStyle { backgroundStyle = newBgStyle }
                 let newSolidHex = UserDefaults.standard.string(forKey: "solidColorHex") ?? "#141414"
                 if solidColorHex != newSolidHex { solidColorHex = newSolidHex }
+                let newPlayer = PlayerKind.stored()
+                if player != newPlayer { player = newPlayer }
                 let newFontSize = UserDefaults.standard.double(forKey: "rootFontSize")
                 let resolvedFontSize = newFontSize > 0 ? newFontSize : 16.0
                 if rootFontSize != resolvedFontSize { rootFontSize = resolvedFontSize }
@@ -135,23 +142,21 @@ final class AppState: ObservableObject {
         }
     }
 
-    // MARK: - Spotify Checks
+    // MARK: - Player Checks
 
-    /// Check if Spotify.app is installed.
-    func checkSpotifyInstalled() -> Bool {
-        NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.spotify.client") != nil
+    func isInstalled(_ player: PlayerKind) -> Bool {
+        NSWorkspace.shared.urlForApplication(withBundleIdentifier: player.bundleIdentifier) != nil
     }
 
-    /// Check if Spotify is currently running.
-    func checkSpotifyRunning() -> Bool {
-        NSRunningApplication.runningApplications(withBundleIdentifier: "com.spotify.client").first != nil
+    func isRunning(_ player: PlayerKind) -> Bool {
+        NSRunningApplication.runningApplications(withBundleIdentifier: player.bundleIdentifier).first != nil
     }
 
     /// Attempt an AppleScript call to test permission. Updates status.
     func checkPermission() {
         let testScript = """
         tell application "System Events"
-            return name of first process whose bundle identifier is "com.spotify.client"
+            return name of first process whose bundle identifier is "\(player.bundleIdentifier)"
         end tell
         """
         guard let script = NSAppleScript(source: testScript) else {
@@ -163,14 +168,14 @@ final class AppState: ObservableObject {
         permissionStatus = (error == nil) ? .granted : .unknown
     }
 
-    /// Refresh all status checks.
+    /// Refresh all status checks for the chosen player.
     func refresh() {
-        if !checkSpotifyInstalled() {
-            spotifyStatus = .notInstalled
-        } else if checkSpotifyRunning() {
-            spotifyStatus = .running
+        if !isInstalled(player) {
+            playerStatus = .notInstalled
+        } else if isRunning(player) {
+            playerStatus = .running
         } else {
-            spotifyStatus = .notRunning
+            playerStatus = .notRunning
         }
         checkPermission()
     }
