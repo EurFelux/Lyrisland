@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Apple Music support: Lyrisland can now show synced lyrics for Music.app as well as Spotify. Choose the player in onboarding or in Settings → General; existing installs keep following Spotify. Lyrisland follows one player at a time and asks for Automation permission for each player it is set to (#118)
+
 ## 0.7.4 — 2026-11-29
 
 ### Fixed
