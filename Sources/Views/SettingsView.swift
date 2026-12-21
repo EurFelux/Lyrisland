@@ -91,9 +91,22 @@ struct SettingsView: View {
 
 private struct GeneralTab: View {
     @AppStorage("islandPositionMode") private var positionMode = "attached"
+    /// `AppState` observes this key, and `AppDelegate` follows its `player`.
+    @AppStorage(PlayerKind.defaultsKey) private var player = PlayerKind.spotify
 
     var body: some View {
         Form {
+            Section {
+                Picker(String(localized: "settings.general.player"), selection: $player) {
+                    ForEach(PlayerKind.allCases) { player in
+                        Text(player.displayName).tag(player)
+                    }
+                }
+                .pickerStyle(.segmented)
+            } header: {
+                Text(String(localized: "settings.general.player_section"))
+            }
+
             Section {
                 Picker(String(localized: "settings.general.position_mode"), selection: $positionMode) {
                     Text(String(localized: "settings.general.position.attached")).tag("attached")

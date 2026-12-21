@@ -71,13 +71,19 @@ final class LyricsManager: ObservableObject {
     /// Two-tier cache (memory + disk) keyed by track ID.
     private let cache: Cache<String, SyncedLyrics>
 
+    /// Loads the lyrics of `track`, dropping the result if another track (or none, after `clear()`) has
+    /// become current by the time a fetch finishes.
     func loadLyrics(for track: TrackInfo) async {
         currentTrack = track
         // Clear stale lyrics immediately so the UI never shows the previous track's lyrics
         currentLyrics = nil
+        // A load still running for the previous track no longer owns the loading flag.
+        isLoading = false
 
         // Check cache (memory -> disk)
-        if let cached = await cache.get(track.id) {
+        let cached = await cache.get(track.id)
+        guard isCurrent(track) else { return }
+        if let cached {
             logDebug("Lyrics cache hit for: \(track.title) — \(track.artist)")
             currentLyrics = cached
             return
@@ -85,7 +91,7 @@ final class LyricsManager: ObservableObject {
 
         logInfo("Loading lyrics for: \(track.title) — \(track.artist)")
         isLoading = true
-        defer { isLoading = false }
+        defer { if isCurrent(track) { isLoading = false } }
 
         // If user has a per-track override, try that provider first
         if let overrideProvider = TrackLyricsOverride.preferredProvider(for: track.id),
@@ -94,12 +100,13 @@ final class LyricsManager: ObservableObject {
                 if let lyrics = try await provider.fetchLyrics(for: track) {
                     logInfo("Override provider \(provider.name) found lyrics for: \(track.title)")
                     await cache.set(lyrics, forKey: track.id)
-                    currentLyrics = lyrics
+                    if isCurrent(track) { currentLyrics = lyrics }
                     return
                 }
             } catch {
                 logWarning("Override provider \(provider.name) failed: \(error.localizedDescription)")
             }
+            guard isCurrent(track) else { return }
         }
 
         // Fetch from all enabled providers concurrently; pick the best score
@@ -107,11 +114,14 @@ final class LyricsManager: ObservableObject {
         if let best {
             logInfo("Best lyrics via \(best.provider) (score \(String(format: "%.1f", best.score))) for: \(track.title)")
             await cache.set(best.lyrics, forKey: track.id)
-            currentLyrics = best.lyrics
         } else {
             logWarning("No lyrics found for: \(track.title) — \(track.artist)")
-            currentLyrics = nil
         }
+        if isCurrent(track) { currentLyrics = best?.lyrics }
+    }
+
+    private func isCurrent(_ track: TrackInfo) -> Bool {
+        currentTrack?.id == track.id
     }
 
     // MARK: - Concurrent Best-Score Selection
@@ -188,6 +198,14 @@ final class LyricsManager: ObservableObject {
         await cache.set(lyrics, forKey: track.id)
         TrackLyricsOverride.setPreferredProvider(provider, for: track.id)
         logInfo("User selected lyrics from \(provider) for: \(track.title)")
+    }
+
+    /// Forgets the current track and its lyrics, as when the user switches to another player.
+    func clear() {
+        currentTrack = nil
+        currentLyrics = nil
+        isLoading = false
+        resetOffset()
     }
 
     func clearCache() async {

@@ -4,7 +4,7 @@ import Testing
 
 /// These tests build the script's result by hand instead of running `NSAppleScript`. The test host is the app,
 /// whose poll timer runs AppleScript too, and concurrent `NSAppleScript` executions can hand back each other's results.
-struct SpotifyAppleScriptServiceTests {
+struct SpotifyPlaybackSourceTests {
     /// AppleScript's `missing value`: a type descriptor holding `'msng'`.
     private static let missingValue = NSAppleEventDescriptor(typeCode: 0x6D73_6E67)
 
@@ -34,7 +34,7 @@ struct SpotifyAppleScriptServiceTests {
 
     @Test("Reads every field from the playback list")
     func readsFields() throws {
-        let state = try #require(SpotifyAppleScriptService.parsePlaybackState(playbackList()))
+        let state = try #require(SpotifyPlaybackSource.parsePlaybackState(playbackList()))
         #expect(state.trackId == "spotify:track:1")
         #expect(state.title == "Song")
         #expect(state.artist == "Artist")
@@ -48,28 +48,28 @@ struct SpotifyAppleScriptServiceTests {
     @Test("Reads a duration that arrives as a real")
     func realDuration() throws {
         let list = playbackList(duration: NSAppleEventDescriptor(double: 213_000))
-        let state = try #require(SpotifyAppleScriptService.parsePlaybackState(list))
+        let state = try #require(SpotifyPlaybackSource.parsePlaybackState(list))
         #expect(state.durationMs == 213_000)
     }
 
     @Test("Keeps a title that contains the old field separator")
     func separatorInTitle() throws {
         let list = playbackList(title: Self.text("Intro || Outro"))
-        let state = try #require(SpotifyAppleScriptService.parsePlaybackState(list))
+        let state = try #require(SpotifyPlaybackSource.parsePlaybackState(list))
         #expect(state.title == "Intro || Outro")
         #expect(state.artist == "Artist")
     }
 
     @Test("Reports a paused player as not playing")
     func paused() throws {
-        let state = try #require(SpotifyAppleScriptService.parsePlaybackState(playbackList(state: "paused")))
+        let state = try #require(SpotifyPlaybackSource.parsePlaybackState(playbackList(state: "paused")))
         #expect(!state.isPlaying)
     }
 
     @Test("Treats a missing or absent artwork URL as none")
     func noArtwork() throws {
         for artworkURL in [Self.missingValue, nil] {
-            let state = try #require(SpotifyAppleScriptService.parsePlaybackState(playbackList(artworkURL: artworkURL)))
+            let state = try #require(SpotifyPlaybackSource.parsePlaybackState(playbackList(artworkURL: artworkURL)))
             #expect(state.artworkURL == nil)
         }
     }
@@ -77,7 +77,7 @@ struct SpotifyAppleScriptServiceTests {
     @Test("Reads missing names as empty text")
     func missingNames() throws {
         let list = playbackList(title: Self.missingValue, artist: Self.missingValue, album: Self.missingValue)
-        let state = try #require(SpotifyAppleScriptService.parsePlaybackState(list))
+        let state = try #require(SpotifyPlaybackSource.parsePlaybackState(list))
         #expect(state.title == "")
         #expect(state.artist == "")
         #expect(state.album == "")
@@ -85,18 +85,18 @@ struct SpotifyAppleScriptServiceTests {
 
     @Test("Returns nil for a missing track id")
     func missingTrackId() {
-        #expect(SpotifyAppleScriptService.parsePlaybackState(playbackList(trackId: Self.missingValue)) == nil)
+        #expect(SpotifyPlaybackSource.parsePlaybackState(playbackList(trackId: Self.missingValue)) == nil)
     }
 
     @Test("Returns nil for the not-running text")
     func notRunning() {
-        #expect(SpotifyAppleScriptService.parsePlaybackState(Self.text("NOT_RUNNING")) == nil)
+        #expect(SpotifyPlaybackSource.parsePlaybackState(Self.text("NOT_RUNNING")) == nil)
     }
 
     @Test("Returns nil for a list that is missing fields")
     func tooShort() {
         let list = NSAppleEventDescriptor.list()
         list.insert(Self.text("spotify:track:1"), at: 1)
-        #expect(SpotifyAppleScriptService.parsePlaybackState(list) == nil)
+        #expect(SpotifyPlaybackSource.parsePlaybackState(list) == nil)
     }
 }

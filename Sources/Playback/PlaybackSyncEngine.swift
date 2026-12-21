@@ -38,8 +38,8 @@ final class PlaybackSyncEngine: ObservableObject {
 
     private var lyricsSubscription: AnyCancellable?
 
-    /// Reference to Spotify service for playback commands.
-    var spotifyService: SpotifyAppleScriptService?
+    /// The player that playback commands go to.
+    var playbackSource: (any PlaybackSource)?
 
     /// The most recent anchor: (system timestamp, playback position in seconds).
     private var anchor: (date: Date, position: TimeInterval)?
@@ -85,18 +85,29 @@ final class PlaybackSyncEngine: ObservableObject {
         if artist != trackArtist { trackArtist = artist }
     }
 
+    /// Forgets the current track, as when the user switches to another player.
+    func clearTrack() {
+        calibrate(position: 0, isPlaying: false)
+        // `calibrate` refreshes `position` only when the play state changes, and a paused player's
+        // position would otherwise linger and read as "Paused".
+        updatePosition()
+        setTrackId(nil)
+        setArtworkURL(nil)
+        setTrackInfo(title: nil, artist: nil)
+    }
+
     // MARK: - Playback Controls
 
     func playPause() {
-        Task { await spotifyService?.playPause() }
+        Task { await playbackSource?.playPause() }
     }
 
     func nextTrack() {
-        Task { await spotifyService?.nextTrack() }
+        Task { await playbackSource?.nextTrack() }
     }
 
     func previousTrack() {
-        Task { await spotifyService?.previousTrack() }
+        Task { await playbackSource?.previousTrack() }
     }
 
     /// Linearly interpolated position.

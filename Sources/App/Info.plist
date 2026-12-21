@@ -19,7 +19,7 @@
     <key>LSUIElement</key>
     <true/>
     <key>NSAppleEventsUsageDescription</key>
-    <string>Lyrisland needs Apple Events access to read Spotify playback status.</string>
+    <string>Lyrisland needs Apple Events access to read playback status from Spotify or Apple Music.</string>
     <key>NSAppTransportSecurity</key>
     <dict>
         <key>NSExceptionDomains</key>

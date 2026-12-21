@@ -9,12 +9,13 @@
 </p>
 
 <p align="center">
-  macOS 向けダイナミックアイランド風 Spotify リアルタイム歌詞表示
+  macOS 向けダイナミックアイランド風 Spotify / Apple Music リアルタイム歌詞表示
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-14.0%2B-blue" alt="macOS 14.0+">
   <img src="https://img.shields.io/badge/Spotify-Desktop-1DB954?logo=spotify&logoColor=white" alt="Spotify">
+  <img src="https://img.shields.io/badge/Apple%20Music-Music.app-FA243C?logo=applemusic&logoColor=white" alt="Apple Music">
 </p>
 
 <p align="center">
@@ -25,7 +26,7 @@
 
 ## Lyrisland とは？
 
-Lyrisland は、画面上部にダイナミックアイランド（Dynamic Island）スタイルで、Spotify で再生中の歌詞をリアルタイム表示します。歌詞は音楽と正確に同期し、軽量でエレガント、常にデスクトップに常駐します。
+Lyrisland は、画面上部にダイナミックアイランド（Dynamic Island）スタイルで、Spotify または Apple Music で再生中の歌詞をリアルタイム表示します。歌詞は音楽と正確に同期し、軽量でエレガント、常にデスクトップに常駐します。
 
 ## 機能
 
@@ -39,7 +40,8 @@ Lyrisland は、画面上部にダイナミックアイランド（Dynamic Islan
 - **ショートカットカスタマイズ** — 設定ですべてのキーボードショートカットの確認・再バインド・無効化が可能。競合検出とワンクリックリセット付き
 - **RTL サポート** — 右から左に書く言語（アラビア語など）を自動検出、マーキースクロールと配置が自動適応
 - **多言語 UI** — English、简体中文、繁體中文、日本語、한국어
-- **ログイン不要** — AppleScript でローカルの Spotify クライアントから直接再生状態を取得、アカウント認証は不要
+- **Spotify と Apple Music** — Spotify デスクトップアプリまたはミュージック App に追従。初回設定で選択し、設定 → 一般でいつでも切り替え可能
+- **ログイン不要** — AppleScript でローカルの Spotify またはミュージック App から直接再生状態を取得、アカウント認証は不要
 - **軽量常駐** — メニューバーのみで動作、Dock アイコンなし、最小限のリソース使用
 
 ## インストール
@@ -95,20 +97,20 @@ brew upgrade lyrisland
 
 ## はじめに
 
-1. [Spotify デスクトップアプリ](https://www.spotify.com/download/)がインストールされていることを確認
-2. Lyrisland を開く
+1. 使用するプレーヤーがインストールされていることを確認：[Spotify デスクトップアプリ](https://www.spotify.com/download/)、または Apple Music（macOS 標準のミュージック App）
+2. Lyrisland を開き、プレーヤーを選択
 3. 初回起動時、macOS がオートメーション権限を要求します — 許可してください
-4. Spotify で曲を再生すると、歌詞が画面上部に自動表示されます
+4. プレーヤーで曲を再生すると、歌詞が画面上部に自動表示されます
 
 ## 動作要件
 
 - macOS 14.0 (Sonoma) 以降
-- Spotify デスクトップクライアント
+- Spotify デスクトップクライアント、またはミュージック App（Apple Music）
 
 ## よくある質問
 
-**Q: Spotify アカウントへのログインは必要ですか？**
-いいえ。Lyrisland はローカルの Spotify クライアントから再生情報を取得するため、アカウント認証は不要です。
+**Q: Spotify や Apple Music のアカウントへのログインは必要ですか？**
+いいえ。Lyrisland はローカルの App から再生情報を取得するため、アカウント認証は不要です。
 
 **Q: 一部の曲で歌詞が表示されないのはなぜですか？**
 歌詞はサードパーティの公開データベースから取得しています。マイナーな楽曲やインストゥルメンタルはまだ収録されていない場合があります。
@@ -117,7 +119,7 @@ brew upgrade lyrisland
 メニューバーアイコンからオフセット調整を使用してください（`[` / `]` キー、±0.5秒ずつ）。
 
 **Q: Apple Music には対応していますか？**
-現在は Spotify のみ対応しています。
+はい。初回設定時、または設定 → 一般で Apple Music を選択してください。Apple Music 自体の歌詞は他のアプリから利用できないため、歌詞は Spotify と同じくサードパーティのソースから取得します。
 
 ## Credits
 

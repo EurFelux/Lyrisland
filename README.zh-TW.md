@@ -9,12 +9,13 @@
 </p>
 
 <p align="center">
-  macOS 靈動島風格的 Spotify 即時歌詞顯示
+  macOS 靈動島風格的 Spotify / Apple Music 即時歌詞顯示
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-14.0%2B-blue" alt="macOS 14.0+">
   <img src="https://img.shields.io/badge/Spotify-Desktop-1DB954?logo=spotify&logoColor=white" alt="Spotify">
+  <img src="https://img.shields.io/badge/Apple%20Music-Music.app-FA243C?logo=applemusic&logoColor=white" alt="Apple Music">
 </p>
 
 <p align="center">
@@ -25,7 +26,7 @@
 
 ## What is Lyrisland?
 
-Lyrisland 在螢幕頂部以靈動島（Dynamic Island）的形式，即時顯示 Spotify 正在播放的歌詞。歌詞與音樂精準同步，輕巧優雅，常駐桌面。
+Lyrisland 在螢幕頂部以靈動島（Dynamic Island）的形式，即時顯示 Spotify 或 Apple Music 正在播放的歌詞。歌詞與音樂精準同步，輕巧優雅，常駐桌面。
 
 ## Features
 
@@ -39,7 +40,8 @@ Lyrisland 在螢幕頂部以靈動島（Dynamic Island）的形式，即時顯�
 - **快捷鍵自訂** — 在設定中檢視、重新綁定或停用所有快捷鍵，支援衝突偵測和一鍵恢復預設
 - **RTL 支援** — 自動偵測從右到左書寫語言（如阿拉伯語），跑馬燈捲動和對齊方式自適應
 - **多語言介面** — English、简体中文、繁體中文、日本語、한국어
-- **無需登入** — 透過 AppleScript 直接讀取本機 Spotify 客戶端狀態，無需帳號授權
+- **Spotify 與 Apple Music** — 跟隨 Spotify 桌面客戶端或「音樂」App 播放；首次設定時選擇，之後可隨時在設定 → 一般中切換
+- **無需登入** — 透過 AppleScript 直接讀取本機 Spotify 或「音樂」App 的狀態，無需帳號授權
 - **輕量常駐** — 僅在選單列執行，不佔用 Dock 列，低資源佔用
 
 ## 安裝
@@ -95,20 +97,20 @@ brew upgrade lyrisland
 
 ## Getting Started
 
-1. 確保已安裝 [Spotify 桌面客戶端](https://www.spotify.com/download/)
-2. 開啟 Lyrisland
+1. 確保已安裝您使用的播放器：[Spotify 桌面客戶端](https://www.spotify.com/download/)，或 Apple Music（macOS 內建的「音樂」App）
+2. 開啟 Lyrisland 並選擇播放器
 3. 首次啟動時，macOS 會請求自動化權限 — 請點按允許
-4. 在 Spotify 播放一首歌，歌詞將自動出現在螢幕頂部
+4. 在播放器中播放一首歌，歌詞將自動出現在螢幕頂部
 
 ## Requirements
 
 - macOS 14.0 (Sonoma) 或更高版本
-- Spotify 桌面客戶端
+- Spotify 桌面客戶端，或「音樂」App（Apple Music）
 
 ## FAQ
 
-**Q: 需要登入 Spotify 帳號嗎？**
-不需要。Lyrisland 讀取本機 Spotify 客戶端的播放資訊，不涉及帳號授權。
+**Q: 需要登入 Spotify 或 Apple Music 帳號嗎？**
+不需要。Lyrisland 讀取本機 App 的播放資訊，不涉及帳號授權。
 
 **Q: 為什麼有些歌沒有歌詞？**
 歌詞來自第三方公開資料庫，冷門曲目或純音樂可能暫無收錄。
@@ -117,7 +119,7 @@ brew upgrade lyrisland
 在選單列圖示中使用偏移量調整（`[` / `]` 鍵，每次 ±0.5 秒）。
 
 **Q: 支援 Apple Music 嗎？**
-目前僅支援 Spotify。
+支援。在首次設定或設定 → 一般中選擇 Apple Music 即可。歌詞與 Spotify 一樣來自第三方歌詞來源，因為 Apple Music 內建的歌詞無法提供給其他應用程式。
 
 ## Credits
 

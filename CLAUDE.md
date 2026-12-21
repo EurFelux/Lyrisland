@@ -54,7 +54,7 @@ LSUIElement menu bar app (no Dock icon). macOS 14.0+, Swift 5.10.
 
 ```
 AppleScript poll (adaptive: 200ms/1s/3s)
-    → SpotifyAppleScriptService → SpotifyPlaybackState
+    → PlaybackSource (SpotifyPlaybackSource | AppleMusicPlaybackSource, the user's choice) → PlaybackState
     → PlaybackSyncEngine.calibrate() → anchor point
     → 30fps tick timer → interpolated position + cached currentLineIndex
     → SwiftUI views react to @Published currentLineIndex changes
@@ -66,7 +66,8 @@ Track change → LyricsManager.loadLyrics()
 
 ### Key Design Decisions
 
-- **AppleScript for playback state** (not Spotify Web API) — no OAuth needed, low-latency, works offline. Trade-off: requires Automation permission and desktop Spotify client.
+- **AppleScript for playback state** (not Spotify Web API or MusicKit) — no OAuth needed, low-latency, works offline. Trade-off: requires Automation permission for each player app, and the desktop Spotify client or Music.app.
+- **One player at a time** — the user picks Spotify or Apple Music (`PlayerKind`, stored under `playerKind`) in onboarding or Settings → General; installs without a stored value follow Spotify. `AppDelegate` polls only that player and clears the track when it changes.
 - **Anchor + interpolation model** — AppleScript gives position every 200ms; between polls, `PlaybackSyncEngine` linearly extrapolates at 30fps via a Timer-driven `tick` counter. The tick updates an internal `position` and a `@Published currentLineIndex` — views only rebuild when the current lyric line actually changes, not every frame.
 - **Transparent floating window** — `NSPanel` with `hasShadow=false`, `backgroundColor=.clear`, `isOpaque=false`. The `NSHostingView` is wrapped in a plain `NSView` container, and `sceneBridgingOptions = []` (macOS 14+) disables SwiftUI's automatic window background. All three layers are necessary — removing any one brings back the black rectangle.
 - **Adaptive polling** — `PollRate` enum in AppDelegate: `.playing` (200ms), `.paused` (1s), `.notRunning` (3s). PlaybackSyncEngine also stops its tick timer when paused.
@@ -74,7 +75,7 @@ Track change → LyricsManager.loadLyrics()
 ### Module Map
 
 - **App/** — `AppDelegate` is the orchestrator: wires services, manages onboarding vs main UI, owns the poll timer and menu bar.
-- **Spotify/** — `SpotifyAppleScriptService` (stateless, sync AppleScript calls) and `PlaybackSyncEngine` (@MainActor, owns anchor + tick timer).
+- **Playback/** — `PlaybackSource` protocol with `SpotifyPlaybackSource` and `AppleMusicPlaybackSource` (stateless AppleScript calls, all serialized through `AppleScriptRunner`'s queue), `PlayerKind`, and `PlaybackSyncEngine` (@MainActor, owns anchor + tick timer).
 - **Lyrics/** — `LyricsManager` (concurrent best-score selection + cache), `Providers/` (each implements `LyricsProvider` protocol), `Models/` (TrackInfo, SyncedLyrics/LyricLine).
 - **Window/** — `DynamicIslandPanel` (NSPanel subclass) and `IslandState` enum (compact/expanded/full).
 - **Views/** — `IslandContentView` is the root; delegates to Compact/Expanded/Full sub-views. `LyricsScrollView` handles auto-scroll. State changes call `DynamicIslandPanel.animateResize()` to sync NSPanel frame.

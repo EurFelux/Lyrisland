@@ -47,6 +47,10 @@ struct HelpView: View {
                     icon: "gearshape",
                     items: [
                         HelpItem(
+                            icon: "music.note",
+                            text: String(localized: "help.settings.player")
+                        ),
+                        HelpItem(
                             icon: "pin",
                             text: String(localized: "help.settings.position")
                         ),
