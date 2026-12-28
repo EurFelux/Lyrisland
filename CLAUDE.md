@@ -96,7 +96,7 @@ logError("Critical failure: \(error)")      // bugs / unexpected state
 
 Messages are `@autoclosure` so string interpolation is skipped when the level is below `minimumLevel`. The logger buffers writes and flushes every 5 seconds or every 50 messages. Call `Log.shared.flush()` before a crash-prone path if needed.
 
-**Convention** — Providers prefix messages with their tag (e.g. `[lrclib]`, `[musixmatch]`, `[netease]`, `[sodamusic]`) for easy filtering.
+**Convention** — Providers prefix messages with their tag (e.g. `[lrclib]`, `[musixmatch]`, `[netease]`) for easy filtering.
 
 ### Caching
 

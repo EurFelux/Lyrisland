@@ -34,7 +34,7 @@ Lyrisland displays real-time lyrics for what Spotify or Apple Music is playing a
 - **Real-time Sync** — Line-by-line lyrics highlighting, precisely aligned with playback progress
 - **Album Artwork** — Displays album art in all three modes — thumbnail in Compact, medium cover in Expanded, large cover in Full
 - **Dual-line Lyrics** — Karaoke-style display showing current and next line simultaneously (toggle with ⌘D)
-- **Multiple Lyrics Sources** — Fallback chain across 4 providers: LRCLIB → Musixmatch → SodaMusic → Netease, with drag-to-reorder priority and per-source enable/disable in Settings
+- **Multiple Lyrics Sources** — Fallback chain across 5 providers: LRCLIB → Musixmatch → Netease → QQ Music → KuGou, with drag-to-reorder priority and per-source enable/disable in Settings
 - **Flexible Positioning** — Snap to menu bar (attached) or free-drag anywhere on screen (detached), with position persisted across launches
 - **Background Styles** — Choose from solid color, album gradient, frosted glass, or dynamic gradient backgrounds
 - **Customizable Shortcuts** — View, rebind, or disable all keyboard shortcuts in Settings, with conflict detection and one-click reset
