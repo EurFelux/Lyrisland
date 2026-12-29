@@ -11,7 +11,6 @@ struct ProviderSettings: Codable, Equatable {
     static let defaultEntries: [ProviderEntry] = [
         ProviderEntry(id: "lrclib", isEnabled: true),
         ProviderEntry(id: "musixmatch", isEnabled: true),
-        ProviderEntry(id: "sodamusic", isEnabled: true),
         ProviderEntry(id: "netease", isEnabled: true),
         ProviderEntry(id: "qqmusic", isEnabled: true),
         ProviderEntry(id: "kugou", isEnabled: true),
@@ -50,10 +49,10 @@ struct ProviderSettings: Codable, Equatable {
     static let displayNames: [String: String] = [
         "lrclib": "LRCLIB",
         "musixmatch": "Musixmatch",
-        "sodamusic": "Soda Music",
         "netease": "Netease",
         "qqmusic": "QQ Music",
         "kugou": "KuGou",
+        "sodamusic": "Soda Music", // removed provider, but still the source of cached lyrics
     ]
 
     static func displayName(for id: String) -> String {

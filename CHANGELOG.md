@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Removed
+
+- Soda Music lyrics provider: its API now answers every search with an empty response, so it no longer returned any lyrics. It disappears from Settings on its own, and lyrics already saved from it keep working (#120)
+
 ## 0.8.0 — 2026-12-22
 
 ### Added

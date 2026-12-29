@@ -245,31 +245,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fetches synced lyrics from open sources (LRCLIB, Musixmatch, Soda Music)."
+            "value": "Fetches synced lyrics from open sources (LRCLIB, Musixmatch)."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "从开放歌词源（LRCLIB、Musixmatch、汽水音乐）获取同步歌词。"
+            "value": "从开放歌词源（LRCLIB、Musixmatch）获取同步歌词。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "從開放歌詞源（LRCLIB、Musixmatch、汽水音樂）取得同步歌詞。"
+            "value": "從開放歌詞源（LRCLIB、Musixmatch）取得同步歌詞。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "オープンソース（LRCLIB、Musixmatch、Soda Music）から同期歌詞を取得します。"
+            "value": "オープンソース（LRCLIB、Musixmatch）から同期歌詞を取得します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "오픈 소스(LRCLIB, Musixmatch, Soda Music)에서 싱크 가사를 가져옵니다."
+            "value": "오픈 소스(LRCLIB, Musixmatch)에서 싱크 가사를 가져옵니다."
           }
         }
       }
@@ -4393,31 +4393,31 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lyrics are fetched from multiple sources in order: LRCLIB → Musixmatch → Soda Music → Netease. The first source that returns synced lyrics wins."
+            "value": "Lyrics are fetched from multiple sources in order: LRCLIB → Musixmatch → Netease. The first source that returns synced lyrics wins."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "歌词按优先级依次从多个来源获取：LRCLIB → Musixmatch → 汽水音乐 → 网易云。首个返回同步歌词的来源将被采用。"
+            "value": "歌词按优先级依次从多个来源获取：LRCLIB → Musixmatch → 网易云。首个返回同步歌词的来源将被采用。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "歌詞依優先順序從多個來源取得：LRCLIB → Musixmatch → 汽水音樂 → 網易雲。首個回傳同步歌詞的來源將被採用。"
+            "value": "歌詞依優先順序從多個來源取得：LRCLIB → Musixmatch → 網易雲。首個回傳同步歌詞的來源將被採用。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "歌詞は複数のソースから順番に取得されます：LRCLIB → Musixmatch → Soda Music → Netease。最初に同期歌詞を返したソースが使用されます。"
+            "value": "歌詞は複数のソースから順番に取得されます：LRCLIB → Musixmatch → Netease。最初に同期歌詞を返したソースが使用されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "가사는 여러 소스에서 순서대로 가져옵니다: LRCLIB → Musixmatch → Soda Music → Netease. 싱크 가사를 먼저 반환하는 소스가 사용됩니다."
+            "value": "가사는 여러 소스에서 순서대로 가져옵니다: LRCLIB → Musixmatch → Netease. 싱크 가사를 먼저 반환하는 소스가 사용됩니다."
           }
         }
       }

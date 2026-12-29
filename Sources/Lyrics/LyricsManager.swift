@@ -42,7 +42,6 @@ final class LyricsManager: ObservableObject {
     private let allProviders: [LyricsProvider] = [
         LRCLibProvider(),
         MusixmatchProvider(),
-        SodaMusicProvider(),
         NeteaseProvider(),
         QQMusicProvider(),
         KuGouProvider(),
