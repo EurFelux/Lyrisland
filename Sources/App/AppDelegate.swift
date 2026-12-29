@@ -359,10 +359,25 @@ extension AppDelegate {
         window.titlebarAppearsTransparent = true
         window.backgroundColor = NSColor(white: 0.1, alpha: 1)
         window.minSize = NSSize(width: 380, height: 300)
+        moveClearOfIsland(window)
         lyricsPickerWindow = window
         bringToFront(window)
         // Closed last so the app never briefly drops back to accessory mode
         previousWindow?.close()
+    }
+
+    /// Moves `window` out from under the island, which stays above every other window and would cover it.
+    private func moveClearOfIsland(_ window: NSWindow) {
+        guard let island = islandPanel, island.isVisible, let screen = island.screen,
+              island.frame.intersects(window.frame),
+              let frame = PanelPlacement.frame(
+                  forWindowSize: window.frame.size,
+                  minSize: window.minSize,
+                  avoiding: island.frame,
+                  within: screen.visibleFrame
+              )
+        else { return }
+        window.setFrame(frame, display: false)
     }
 
     @objc private func toggleIsland() {
