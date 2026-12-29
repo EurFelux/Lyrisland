@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The lyrics picker opened underneath the full-size island, which covered its top half until the island was collapsed: it now opens clear of the island, below it where there is room and otherwise beside or above it (#123)
+
 ## 0.8.1 — 2026-12-29
 
 ### Fixed

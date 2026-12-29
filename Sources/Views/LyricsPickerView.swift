@@ -145,7 +145,9 @@ struct LyricsPickerView: View {
             }
             .defaultScrollAnchor(.top)
         }
-        .frame(minWidth: 420, minHeight: 400)
+        // Matches the window's `minSize` with its title bar. A larger minimum would make the window grow back
+        // after it is shrunk to stay clear of the island.
+        .frame(minWidth: 380, minHeight: 268)
         .preferredColorScheme(.dark)
         .task {
             viewModel.startSearch()
