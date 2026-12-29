@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixed
+
+- Lyrics were missing or wrong for songs whose title or artist the player shows translated or romanized (such as "Haze Comes — Isekaijoucho" for 霞がついてくる — ヰ世界情緒): when the first search finds no reliable match, Lyrisland now looks up the song's names in other countries' iTunes catalogs and searches again with those. The lyrics picker always searches by those names too (#121)
+
 ### Removed
 
 - Soda Music lyrics provider: its API now answers every search with an empty response, so it no longer returned any lyrics. It disappears from Settings on its own, and lyrics already saved from it keep working (#120)
