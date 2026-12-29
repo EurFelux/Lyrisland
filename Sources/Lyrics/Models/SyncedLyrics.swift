@@ -1,7 +1,7 @@
 import Foundation
 
 /// A single time-stamped lyric line.
-struct LyricLine: Identifiable, Codable {
+struct LyricLine: Identifiable, Codable, Hashable {
     let id: Int // index in the lyrics array
     let time: TimeInterval
     let text: String
