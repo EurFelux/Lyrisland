@@ -5,6 +5,7 @@ import SwiftUI
 final class DynamicIslandPanel: NSPanel {
     private(set) var positionMode: IslandPositionMode
     private var hasAppliedScreenLayout = false
+    private var hoverController: IslandHoverController?
 
     init(contentView: some View) {
         positionMode = UserDefaults.standard.islandPositionMode
@@ -51,6 +52,7 @@ final class DynamicIslandPanel: NSPanel {
         ])
 
         self.contentView = container
+        hoverController = IslandHoverController(panel: self)
 
         applyPosition()
     }
@@ -137,6 +139,8 @@ final class DynamicIslandPanel: NSPanel {
             context.duration = duration
             context.timingFunction = CAMediaTimingFunction(name: .easeOut)
             self.animator().setFrame(newFrame, display: true)
+        } completionHandler: { [weak self] in
+            MainActor.assumeIsolated { self?.hoverController?.update() }
         }
     }
 
@@ -252,6 +256,7 @@ final class DynamicIslandPanel: NSPanel {
     override func orderFront(_ sender: Any?) {
         super.orderFront(sender)
         applyScreenDependentLayoutIfNeeded()
+        hoverController?.update()
     }
 
     override func orderFrontRegardless() {
@@ -261,6 +266,7 @@ final class DynamicIslandPanel: NSPanel {
         // never ran and the island stayed sized (and centered) for a screen
         // without a notch.
         applyScreenDependentLayoutIfNeeded()
+        hoverController?.update()
     }
 
     /// Re-applies the layout that needs a real screen, once the panel has one.
