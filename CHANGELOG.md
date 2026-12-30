@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- See and click what is behind the island: hold ⌥ with the pointer on it and it fades out and lets clicks through. Settings → General can turn this around, so the island hides whenever the pointer is on it and ⌥ keeps it visible and usable (#125)
+
 ### Fixed
 
 - The lyrics picker opened underneath the full-size island, which covered its top half until the island was collapsed: it now opens clear of the island, below it where there is room and otherwise beside or above it (#123)

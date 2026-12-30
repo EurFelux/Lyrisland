@@ -38,6 +38,10 @@ struct HelpView: View {
                             icon: "arrow.uturn.up",
                             text: String(localized: "help.interactions.snap")
                         ),
+                        HelpItem(
+                            icon: "eye.slash",
+                            text: String(localized: "help.interactions.hover")
+                        ),
                     ]
                 )
 

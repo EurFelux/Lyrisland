@@ -2314,6 +2314,210 @@
         }
       }
     },
+    "settings.general.hover_section": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pointer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指针悬停"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指標停留"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポインタ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "포인터"
+          }
+        }
+      }
+    },
+    "settings.general.hover_behavior": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Pointer Is on Island"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标移到岛上时"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑鼠移到島上時"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ポインタを重ねたとき"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "포인터를 올렸을 때"
+          }
+        }
+      }
+    },
+    "settings.general.hover.keep_visible": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Visible"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持顯示"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示したまま"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계속 표시"
+          }
+        }
+      }
+    },
+    "settings.general.hover.auto_hide": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动隐藏"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動隱藏"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動で隠す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 숨기기"
+          }
+        }
+      }
+    },
+    "settings.general.hover.keep_visible.footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold ⌥ to hide the island and click what is behind it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住 ⌥ 可隐藏灵动岛，并点击它后面的内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住 ⌥ 可隱藏靈動島，並點按它後面的內容。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌥ を押している間はアイランドが隠れ、背後の項目をクリックできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌥를 누르고 있으면 아일랜드가 숨겨져 뒤에 있는 항목을 클릭할 수 있습니다."
+          }
+        }
+      }
+    },
+    "settings.general.hover.auto_hide.footer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clicks go to what is behind the island. Hold ⌥ to keep it visible and use it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击会落到灵动岛后面的内容上。按住 ⌥ 可让它保持显示并进行操作。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點按會落到靈動島後面的內容上。按住 ⌥ 可讓它保持顯示並進行操作。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クリックは背後の項目に届きます。⌥ を押している間はアイランドが表示され、操作できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "클릭은 아일랜드 뒤에 있는 항목에 전달됩니다. ⌥를 누르고 있으면 아일랜드가 계속 표시되어 조작할 수 있습니다."
+          }
+        }
+      }
+    },
     "settings.general.player_section": {
       "localizations": {
         "en": {
@@ -3942,6 +4146,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "아일랜드를 화면 상단 근처로 드래그하면 메뉴 막대에 다시 부착됩니다."
+          }
+        }
+      }
+    },
+    "help.interactions.hover": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold ⌥ with the pointer on the island to hide it and click what is behind it. If Settings → General is set to hide the island under the pointer, hold ⌥ to show and use it instead."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将鼠标移到灵动岛上并按住 ⌥，可隐藏它并点击后面的内容。如果在“设置 → 通用”中选择了自动隐藏，则按住 ⌥ 可显示并操作灵动岛。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將滑鼠移到靈動島上並按住 ⌥，可隱藏它並點按後面的內容。如果在「設定 → 一般」中選擇了自動隱藏，則按住 ⌥ 可顯示並操作靈動島。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アイランドにポインタを重ねて ⌥ を押している間は、アイランドが隠れて背後の項目をクリックできます。「設定 → 一般」で自動で隠すように設定した場合は、⌥ を押している間だけ表示され、操作できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아일랜드에 포인터를 올리고 ⌥를 누르고 있으면 아일랜드가 숨겨져 뒤에 있는 항목을 클릭할 수 있습니다. ‘설정 → 일반’에서 자동 숨기기를 선택한 경우에는 ⌥를 누르고 있는 동안 표시되어 조작할 수 있습니다."
           }
         }
       }

@@ -93,6 +93,8 @@ private struct GeneralTab: View {
     @AppStorage("islandPositionMode") private var positionMode = "attached"
     /// `AppState` observes this key, and `AppDelegate` follows its `player`.
     @AppStorage(PlayerKind.defaultsKey) private var player = PlayerKind.spotify
+    /// `IslandHoverController` reads this key whenever the pointer is on the island.
+    @AppStorage(IslandHoverBehavior.defaultsKey) private var hoverBehavior = IslandHoverBehavior.keepVisible
 
     var body: some View {
         Form {
@@ -119,6 +121,22 @@ private struct GeneralTab: View {
                 }
             } header: {
                 Text(String(localized: "settings.general.island_section"))
+            }
+
+            Section {
+                Picker(String(localized: "settings.general.hover_behavior"), selection: $hoverBehavior) {
+                    Text(String(localized: "settings.general.hover.keep_visible")).tag(IslandHoverBehavior.keepVisible)
+                    Text(String(localized: "settings.general.hover.auto_hide")).tag(IslandHoverBehavior.autoHide)
+                }
+                .pickerStyle(.segmented)
+            } header: {
+                Text(String(localized: "settings.general.hover_section"))
+            } footer: {
+                Text(hoverBehavior == .autoHide
+                    ? String(localized: "settings.general.hover.auto_hide.footer")
+                    : String(localized: "settings.general.hover.keep_visible.footer"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
         }
         .formStyle(.grouped)
